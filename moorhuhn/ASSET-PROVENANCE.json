@@ -1,0 +1,506 @@
+{
+  "sourceExeSha256": "d5ed17f691357bea25ad2c6f381fe509e35d85ca575348d28d10dcab912c8e0d",
+  "sourceDatSha256": "cd7515b9a24becf014e9e35d61003f9037e5203b119ca02fd311a2a2467eee07",
+  "originalsModified": false,
+  "targetExecuted": false,
+  "method": "Byte-identical copies of all decoded archive resources; numeric data read from verified PE source mappings.",
+  "resources": [
+    {
+      "name": "font3.raw",
+      "source": "analysis/moorhuhn/data/extracted/font3.raw",
+      "output": "assets/font3.raw",
+      "bytes": 19760,
+      "sha256": "7ec4cd81a0908f2f5076125dcb1e9e0ab189d136825b55300a43a0ca290c3929",
+      "byteIdentical": true
+    },
+    {
+      "name": "cursors.raw",
+      "source": "analysis/moorhuhn/data/extracted/cursors.raw",
+      "output": "assets/cursors.raw",
+      "bytes": 3072,
+      "sha256": "c07db5036161f117871579294e75615288e5f90aa9217a9a87ebedb61cf303cf",
+      "byteIdentical": true
+    },
+    {
+      "name": "moorhuhn.pal",
+      "source": "analysis/moorhuhn/data/extracted/moorhuhn.pal",
+      "output": "assets/moorhuhn.pal",
+      "bytes": 1024,
+      "sha256": "7f8e88136fed471f9b409c6365020c068b087d136a351b2224e29eb3e48e7a5e",
+      "byteIdentical": true
+    },
+    {
+      "name": "ClutDtl.dat",
+      "source": "analysis/moorhuhn/data/extracted/ClutDtl.dat",
+      "output": "assets/ClutDtl.dat",
+      "bytes": 65536,
+      "sha256": "3e9c0764e69f6208dd5f6438314f08140954b58f556adf2fa8d325baef54a95e",
+      "byteIdentical": true
+    },
+    {
+      "name": "ClutTrns.dat",
+      "source": "analysis/moorhuhn/data/extracted/ClutTrns.dat",
+      "output": "assets/ClutTrns.dat",
+      "bytes": 256,
+      "sha256": "029b00cc26eb9e175e5159017dd324e974e4b67b3f84fc98ff0179fc95bf468d",
+      "byteIdentical": true
+    },
+    {
+      "name": "bigfont.raw",
+      "source": "analysis/moorhuhn/data/extracted/bigfont.raw",
+      "output": "assets/bigfont.raw",
+      "bytes": 129600,
+      "sha256": "ef12e7396470156e538932dbf8030b120c1c04b43e0741a7c8d3ad87b2c937cb",
+      "byteIdentical": true
+    },
+    {
+      "name": "main.raw",
+      "source": "analysis/moorhuhn/data/extracted/main.raw",
+      "output": "assets/main.raw",
+      "bytes": 307200,
+      "sha256": "6926dae51280d12635f299312838b1c9e343565ee55c8d9a959fa6e332840584",
+      "byteIdentical": true
+    },
+    {
+      "name": "score.raw",
+      "source": "analysis/moorhuhn/data/extracted/score.raw",
+      "output": "assets/score.raw",
+      "bytes": 307200,
+      "sha256": "9d110076d38f0ca4881687e525e3086fe427877788d77e5df336e04bb81c9913",
+      "byteIdentical": true
+    },
+    {
+      "name": "mask.raw",
+      "source": "analysis/moorhuhn/data/extracted/mask.raw",
+      "output": "assets/mask.raw",
+      "bytes": 14336,
+      "sha256": "c66db7f364e05a1b83d0baa62f697c2c71ec67dbfcee34f3755ab46a07ec1828",
+      "byteIdentical": true
+    },
+    {
+      "name": "tabel1.dat",
+      "source": "analysis/moorhuhn/data/extracted/tabel1.dat",
+      "output": "assets/tabel1.dat",
+      "bytes": 2400,
+      "sha256": "1f3af3c50db2af6283dd410c0756df77a9afb892f7bab65a667ac14987d9d7bc",
+      "byteIdentical": true
+    },
+    {
+      "name": "tabel2.dat",
+      "source": "analysis/moorhuhn/data/extracted/tabel2.dat",
+      "output": "assets/tabel2.dat",
+      "bytes": 2400,
+      "sha256": "0a42d6b32067e16510f4169160d6dfe54ac7a247bf52b32c45e43687b581b12b",
+      "byteIdentical": true
+    },
+    {
+      "name": "layer0.raw",
+      "source": "analysis/moorhuhn/data/extracted/layer0.raw",
+      "output": "assets/layer0.raw",
+      "bytes": 499200,
+      "sha256": "54dae25446a4ece45a029ff6f0d43a76309737ab9149fc1e6a2c0c9593a58d3a",
+      "byteIdentical": true
+    },
+    {
+      "name": "layer1.raw",
+      "source": "analysis/moorhuhn/data/extracted/layer1.raw",
+      "output": "assets/layer1.raw",
+      "bytes": 921600,
+      "sha256": "86a4223807778ffb65594f65bef3e26efdba4c80d274904a9a78757479c8adf1",
+      "byteIdentical": true
+    },
+    {
+      "name": "layer2.raw",
+      "source": "analysis/moorhuhn/data/extracted/layer2.raw",
+      "output": "assets/layer2.raw",
+      "bytes": 921600,
+      "sha256": "62e087499bbf87d414881c7e78e5e6d4ec796dcbe04c27e912655b507d3e1c22",
+      "byteIdentical": true
+    },
+    {
+      "name": "layer3.raw",
+      "source": "analysis/moorhuhn/data/extracted/layer3.raw",
+      "output": "assets/layer3.raw",
+      "bytes": 921600,
+      "sha256": "1d1643e0eadc514d4eaeb6b4a8b4bb023d8b5fd2202e4467aa9affa6e1a350b4",
+      "byteIdentical": true
+    },
+    {
+      "name": "layer4.raw",
+      "source": "analysis/moorhuhn/data/extracted/layer4.raw",
+      "output": "assets/layer4.raw",
+      "bytes": 921600,
+      "sha256": "a7a841f51ecc117beabd023250c214efb005ebc8ab16eefbdf7f441bb49279d4",
+      "byteIdentical": true
+    },
+    {
+      "name": "layer5.raw",
+      "source": "analysis/moorhuhn/data/extracted/layer5.raw",
+      "output": "assets/layer5.raw",
+      "bytes": 936960,
+      "sha256": "9201dfca99d4e7a4feb23fcee21d0c2fadb8f50c72ce911a5ed06200b177b126",
+      "byteIdentical": true
+    },
+    {
+      "name": "shield.raw",
+      "source": "analysis/moorhuhn/data/extracted/shield.raw",
+      "output": "assets/shield.raw",
+      "bytes": 374784,
+      "sha256": "b650d5438fb7a4952c5e09e51f83ef08c6c0eb3732e7884ccce4997b09942d38",
+      "byteIdentical": true
+    },
+    {
+      "name": "mschiess.raw",
+      "source": "analysis/moorhuhn/data/extracted/mschiess.raw",
+      "output": "assets/mschiess.raw",
+      "bytes": 46080,
+      "sha256": "5526aa8d293699295b0745640d2ef1760f0814cf0a75fa57d1811a6a8d181af9",
+      "byteIdentical": true
+    },
+    {
+      "name": "virtuell.raw",
+      "source": "analysis/moorhuhn/data/extracted/virtuell.raw",
+      "output": "assets/virtuell.raw",
+      "bytes": 24000,
+      "sha256": "f3962b685943e358e2237f68521925ea4b0b54a9fddf6392e3c321e20c22cd51",
+      "byteIdentical": true
+    },
+    {
+      "name": "target.raw",
+      "source": "analysis/moorhuhn/data/extracted/target.raw",
+      "output": "assets/target.raw",
+      "bytes": 33200,
+      "sha256": "2570eccff298486c4cdd8bc9139dbd744a6155f34524fe5fcca89df07020167e",
+      "byteIdentical": true
+    },
+    {
+      "name": "highfly.raw",
+      "source": "analysis/moorhuhn/data/extracted/highfly.raw",
+      "output": "assets/highfly.raw",
+      "bytes": 2323200,
+      "sha256": "f2080cec4376e33394e7776990131247236501ccd3e48c3210fc84f3e6b6ca4d",
+      "byteIdentical": true
+    },
+    {
+      "name": "highscor.raw",
+      "source": "analysis/moorhuhn/data/extracted/highscor.raw",
+      "output": "assets/highscor.raw",
+      "bytes": 30000,
+      "sha256": "e716dc100dc89e8fbc235e110326e5cecedb06831e52fb1ff8063f72d934ab17",
+      "byteIdentical": true
+    },
+    {
+      "name": "huls.raw",
+      "source": "analysis/moorhuhn/data/extracted/huls.raw",
+      "output": "assets/huls.raw",
+      "bytes": 96000,
+      "sha256": "c1510e1fa546b6ace0af75bbdba520cb36f6ea25d97c57cae9a230bd7555d93b",
+      "byteIdentical": true
+    },
+    {
+      "name": "guck.raw",
+      "source": "analysis/moorhuhn/data/extracted/guck.raw",
+      "output": "assets/guck.raw",
+      "bytes": 48384,
+      "sha256": "7f6ef44133d15b2262427c8d6d36a3193e15f705dce0e894f10d4fbf6a7dc68f",
+      "byteIdentical": true
+    },
+    {
+      "name": "hole.raw",
+      "source": "analysis/moorhuhn/data/extracted/hole.raw",
+      "output": "assets/hole.raw",
+      "bytes": 576,
+      "sha256": "6526803c15237ee04cf20e3febcaf90270149ead655b73ce6f2ef5ff43ff2c17",
+      "byteIdentical": true
+    },
+    {
+      "name": "hole2.raw",
+      "source": "analysis/moorhuhn/data/extracted/hole2.raw",
+      "output": "assets/hole2.raw",
+      "bytes": 1147,
+      "sha256": "2513177c1ac3e5f9e6727846dc267f7c54c491396d59e397a48f76f00a39db3b",
+      "byteIdentical": true
+    },
+    {
+      "name": "chickl.raw",
+      "source": "analysis/moorhuhn/data/extracted/chickl.raw",
+      "output": "assets/chickl.raw",
+      "bytes": 182400,
+      "sha256": "d144dcd32e0633c5a524a67a94977635827212e7e5f158bdc75607990ae1004f",
+      "byteIdentical": true
+    },
+    {
+      "name": "chickl2.raw",
+      "source": "analysis/moorhuhn/data/extracted/chickl2.raw",
+      "output": "assets/chickl2.raw",
+      "bytes": 45600,
+      "sha256": "8f429ad55f84f38ca66dfbcdc814b79b0f7ca9822a344789e734d320e2f6a84b",
+      "byteIdentical": true
+    },
+    {
+      "name": "chickl3.raw",
+      "source": "analysis/moorhuhn/data/extracted/chickl3.raw",
+      "output": "assets/chickl3.raw",
+      "bytes": 11400,
+      "sha256": "f1f534b6a8596e84e81553e526c3a565c280500b55b009dcaa56dd4c14844e06",
+      "byteIdentical": true
+    },
+    {
+      "name": "chickd.raw",
+      "source": "analysis/moorhuhn/data/extracted/chickd.raw",
+      "output": "assets/chickd.raw",
+      "bytes": 182400,
+      "sha256": "3b19ac16293361f2bc664956d809e850a5b4a1382ccd8d12a4eaf1c8394db5d0",
+      "byteIdentical": true
+    },
+    {
+      "name": "chickd2.raw",
+      "source": "analysis/moorhuhn/data/extracted/chickd2.raw",
+      "output": "assets/chickd2.raw",
+      "bytes": 45600,
+      "sha256": "fa5eb3af61719e81322c00b2e4030ac7794d6f3610f948daf71a36392e2cb1c3",
+      "byteIdentical": true
+    },
+    {
+      "name": "chickd3.raw",
+      "source": "analysis/moorhuhn/data/extracted/chickd3.raw",
+      "output": "assets/chickd3.raw",
+      "bytes": 11400,
+      "sha256": "fdda26b98eec67acecfd51c153884b14dd8211c06709b5775a59092994e5d6b4",
+      "byteIdentical": true
+    },
+    {
+      "name": "chickr.raw",
+      "source": "analysis/moorhuhn/data/extracted/chickr.raw",
+      "output": "assets/chickr.raw",
+      "bytes": 182400,
+      "sha256": "98da373b386e376950d33db9ece948c5e16e41a6615572550cefeb44d2515fa2",
+      "byteIdentical": true
+    },
+    {
+      "name": "chickr2.raw",
+      "source": "analysis/moorhuhn/data/extracted/chickr2.raw",
+      "output": "assets/chickr2.raw",
+      "bytes": 45600,
+      "sha256": "2365d5504611416b3bb33f33fa1552bb2b02f072be948419132a4fdcea5febae",
+      "byteIdentical": true
+    },
+    {
+      "name": "chickr3.raw",
+      "source": "analysis/moorhuhn/data/extracted/chickr3.raw",
+      "output": "assets/chickr3.raw",
+      "bytes": 11400,
+      "sha256": "d773edc880fe98da32045c30100e085d8937d9b965ae438a234b3cb1ed48e3d2",
+      "byteIdentical": true
+    },
+    {
+      "name": "balloon.raw",
+      "source": "analysis/moorhuhn/data/extracted/balloon.raw",
+      "output": "assets/balloon.raw",
+      "bytes": 168000,
+      "sha256": "32d390f6a36a6454aed00d20a89bf1d32718dae7a270aa33a665509b204b50d0",
+      "byteIdentical": true
+    },
+    {
+      "name": "balloon2.raw",
+      "source": "analysis/moorhuhn/data/extracted/balloon2.raw",
+      "output": "assets/balloon2.raw",
+      "bytes": 194000,
+      "sha256": "e89ec0493ea6342cf6bd68155953a6905f39d1fdc7e6aa2079cb7620c08f2b56",
+      "byteIdentical": true
+    },
+    {
+      "name": "big1.raw",
+      "source": "analysis/moorhuhn/data/extracted/big1.raw",
+      "output": "assets/big1.raw",
+      "bytes": 768000,
+      "sha256": "6d6b5c5d63db6c4acc973b594d91d62c75a2c2b52d28ff885e8c6c201d92e141",
+      "byteIdentical": true
+    },
+    {
+      "name": "bighit.raw",
+      "source": "analysis/moorhuhn/data/extracted/bighit.raw",
+      "output": "assets/bighit.raw",
+      "bytes": 870400,
+      "sha256": "8ac7faf3e1a10a7dedd9eff14f6ad75b5ac950bfce04954a2075764e7c101ae2",
+      "byteIdentical": true
+    },
+    {
+      "name": "leaf.raw",
+      "source": "analysis/moorhuhn/data/extracted/leaf.raw",
+      "output": "assets/leaf.raw",
+      "bytes": 72000,
+      "sha256": "6cc493432870f5b86da4d8613c7592fd8bfa896bb55e09a0881a5596d17bfadf",
+      "byteIdentical": true
+    },
+    {
+      "name": "leafhit.raw",
+      "source": "analysis/moorhuhn/data/extracted/leafhit.raw",
+      "output": "assets/leafhit.raw",
+      "bytes": 160000,
+      "sha256": "a0e9da27779d9185149a146bfb5a40d5ff2cdc80543ccc781df284a31876908d",
+      "byteIdentical": true
+    },
+    {
+      "name": "windmill.raw",
+      "source": "analysis/moorhuhn/data/extracted/windmill.raw",
+      "output": "assets/windmill.raw",
+      "bytes": 65000,
+      "sha256": "0ccf1f3eb5f86ce96292c03e1ce6fbc3f859cc7a4b2964ee0d288ef41df6a6d6",
+      "byteIdentical": true
+    },
+    {
+      "name": "wing.raw",
+      "source": "analysis/moorhuhn/data/extracted/wing.raw",
+      "output": "assets/wing.raw",
+      "bytes": 2405000,
+      "sha256": "4f423f7035bdc33f606f578311853724346704316635308e23dba8a2e8ee6376",
+      "byteIdentical": true
+    },
+    {
+      "name": "scare.raw",
+      "source": "analysis/moorhuhn/data/extracted/scare.raw",
+      "output": "assets/scare.raw",
+      "bytes": 16764,
+      "sha256": "09ef569916e4c69aced5191810a62548bf6bea007d6899046231868ea3b918ee",
+      "byteIdentical": true
+    },
+    {
+      "name": "hat.raw",
+      "source": "analysis/moorhuhn/data/extracted/hat.raw",
+      "output": "assets/hat.raw",
+      "bytes": 335280,
+      "sha256": "634870f14363ba41e6a234552ad420c6cdbf4fdd060f889104f46c249967118c",
+      "byteIdentical": true
+    },
+    {
+      "name": "plane.raw",
+      "source": "analysis/moorhuhn/data/extracted/plane.raw",
+      "output": "assets/plane.raw",
+      "bytes": 194000,
+      "sha256": "b5ccb7409cc7f3f5060079b7f65d7a7fa167cd421c6b86e6808182c372c2ab64",
+      "byteIdentical": true
+    },
+    {
+      "name": "sign.raw",
+      "source": "analysis/moorhuhn/data/extracted/sign.raw",
+      "output": "assets/sign.raw",
+      "bytes": 17500,
+      "sha256": "ce3f78ab44ad0431d8f50799e1cd95eb44adba9bd64e60647f532447b0477864",
+      "byteIdentical": true
+    },
+    {
+      "name": "chickie.raw",
+      "source": "analysis/moorhuhn/data/extracted/chickie.raw",
+      "output": "assets/chickie.raw",
+      "bytes": 912,
+      "sha256": "9c9c9b0207b794de3214b6dc2b9d48ca2caac13ff77e9e6b48443045fa7c1205",
+      "byteIdentical": true
+    },
+    {
+      "name": "shoot22.wav",
+      "source": "analysis/moorhuhn/data/extracted/shoot22.wav",
+      "output": "assets/shoot22.wav",
+      "bytes": 54760,
+      "sha256": "c413589a14c2b00c9b650900af1de173091a875a9649e8ea4466d93027248795",
+      "byteIdentical": true
+    },
+    {
+      "name": "reload22.wav",
+      "source": "analysis/moorhuhn/data/extracted/reload22.wav",
+      "output": "assets/reload22.wav",
+      "bytes": 34244,
+      "sha256": "6d61b0e6ef60cfd86114e70e3398ce94780a7cefd31d8816ad4d739b6987bef3",
+      "byteIdentical": true
+    },
+    {
+      "name": "tree22.wav",
+      "source": "analysis/moorhuhn/data/extracted/tree22.wav",
+      "output": "assets/tree22.wav",
+      "bytes": 11024,
+      "sha256": "3bf305f03466ed5fe8f0aac60c9792e3b25bb22f75f97245dcd5cd0ab998e40e",
+      "byteIdentical": true
+    },
+    {
+      "name": "bird22.wav",
+      "source": "analysis/moorhuhn/data/extracted/bird22.wav",
+      "output": "assets/bird22.wav",
+      "bytes": 445240,
+      "sha256": "9aa4d0bfe95943ebfe5b117fafdf08c626b503e2571c955d1e23e116f52bf70e",
+      "byteIdentical": true
+    },
+    {
+      "name": "empty22.wav",
+      "source": "analysis/moorhuhn/data/extracted/empty22.wav",
+      "output": "assets/empty22.wav",
+      "bytes": 4102,
+      "sha256": "b22b4a6a11609340d06eb0bbdb474c439b08a450426e04019b0d5e38895cfee5",
+      "byteIdentical": true
+    },
+    {
+      "name": "hit22.wav",
+      "source": "analysis/moorhuhn/data/extracted/hit22.wav",
+      "output": "assets/hit22.wav",
+      "bytes": 34242,
+      "sha256": "877f60adf55f9a555ec30a800e8175034bc2b513c389840299f41cf940aa1a2c",
+      "byteIdentical": true
+    },
+    {
+      "name": "fall22.wav",
+      "source": "analysis/moorhuhn/data/extracted/fall22.wav",
+      "output": "assets/fall22.wav",
+      "bytes": 19184,
+      "sha256": "e0d30ac39df18233b4f7be1fd18c404f4758beeb5f4c36ac10674eaf4681da2c",
+      "byteIdentical": true
+    },
+    {
+      "name": "shield22.wav",
+      "source": "analysis/moorhuhn/data/extracted/shield22.wav",
+      "output": "assets/shield22.wav",
+      "bytes": 11048,
+      "sha256": "8428619b1fb8ad283d6dc93158b070348fe1c093011873690be344eb2d1a8712",
+      "byteIdentical": true
+    },
+    {
+      "name": "plane22.wav",
+      "source": "analysis/moorhuhn/data/extracted/plane22.wav",
+      "output": "assets/plane22.wav",
+      "bytes": 107568,
+      "sha256": "2dbb38c87e2e1656c250b4a2fabb5ac0c585cac287651fa448adce8f7b25d763",
+      "byteIdentical": true
+    },
+    {
+      "name": "plane222.wav",
+      "source": "analysis/moorhuhn/data/extracted/plane222.wav",
+      "output": "assets/plane222.wav",
+      "bytes": 107568,
+      "sha256": "673cec7ed47b6268d0cf2beb1375a72ea1f3e924e48ab1da982d57c6a3756417",
+      "byteIdentical": true
+    },
+    {
+      "name": "explo22.wav",
+      "source": "analysis/moorhuhn/data/extracted/explo22.wav",
+      "output": "assets/explo22.wav",
+      "bytes": 75328,
+      "sha256": "5fad814113e7707eda60c2ca6f1268e5831f32266f637e9125a46d8f344af182",
+      "byteIdentical": true
+    },
+    {
+      "name": "balon22.wav",
+      "source": "analysis/moorhuhn/data/extracted/balon22.wav",
+      "output": "assets/balon22.wav",
+      "bytes": 48140,
+      "sha256": "398b0c56bcccc499950a96fd7cf547c1fdcfac7f419085fb9506b9738d8d91e4",
+      "byteIdentical": true
+    }
+  ],
+  "copiedCount": 61,
+  "gameData": {
+    "file": "assets/game-data.json",
+    "sha256": "e701a01c3ac4fb1c9d75c36d4c18ce5382ca35be921c09cd2622c4a18a49d8ce"
+  },
+  "unresolved": [
+    "font3 extended mapping and live consumer",
+    "exact x87 intermediate precision and original hardware timing"
+  ]
+}

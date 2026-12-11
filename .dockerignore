@@ -26,3 +26,7 @@ pre2/dist/assets/source/**
 pre2/dist/assets/executable-data.bin
 pre2/dist/assets/README.md
 **/.DS_Store
+
+!moorhuhn/
+!moorhuhn/dist/
+!moorhuhn/dist/**
