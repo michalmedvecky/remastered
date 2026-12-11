@@ -11,8 +11,9 @@ The shared home is **https://remastered.500miles.cz/**. A responsive tile index 
 | Flappy | [flappy/](flappy/) | `/flappy/` |
 | Tappy — Flappy for tablets | [tappy/](tappy/) | `/tappy/` |
 | Dune II | [dune2/](dune2/) | `/dune2/` |
+| Moorhuhn | [moorhuhn/](moorhuhn/) | `/moorhuhn/` |
 
-Each game keeps its own source, data, tests and research/provenance. Prehistorik2 also includes the explicitly approved existing VOLBY cosmetic mode; it is off by default and available through its cheat/pause controls. The shared application serves all five game directories without an ingress rewrite. Keyboard and supported touch controls, original/remastered choices and other features are documented inside each game. Tappy is a separate application: larger touch controls, a calmer default pace, child-friendly drawing and undo are implemented inside `tappy/`; the original Flappy remains available at `/flappy/`. The collection does not claim complete bit-exact equivalence with every original hardware configuration.
+Each game keeps its own source, data, tests and research/provenance. Prehistorik2 also includes the explicitly approved existing VOLBY cosmetic mode; it is off by default and available through its cheat/pause controls. The shared application serves all six game directories without an ingress rewrite. Keyboard and supported touch controls, original/remastered choices and other features are documented inside each game. Tappy is a separate application: larger touch controls, a calmer default pace, child-friendly drawing and undo are implemented inside `tappy/`; the original Flappy remains available at `/flappy/`. The collection does not claim complete bit-exact equivalence with every original hardware configuration.
 
 ## Repository layout
 
@@ -50,7 +51,7 @@ npm test
 npm run verify
 ```
 
-Individual game suites remain available with `npm --prefix pre2 test`, `npm --prefix ga test`, `npm --prefix flappy test`, `npm --prefix tappy test` and `npm --prefix dune2 test`. Root tests also check actual prefix routing, MIME/cache behavior and offline deployment rendering. Browser QA is separate; passing Node tests does not claim a native DOS fullrun or a physical mobile test.
+Individual game suites remain available with `npm --prefix pre2 test`, `npm --prefix ga test`, `npm --prefix flappy test`, `npm --prefix tappy test`, `npm --prefix dune2 test` and `npm --prefix moorhuhn test`. Root tests also check actual prefix routing, MIME/cache behavior and offline deployment rendering. Browser QA is separate; passing Node tests does not claim a native DOS fullrun or a physical mobile test.
 
 For an intentionally reviewed public runtime change, run `npm run snapshot`, then tests and verification. Game-specific GA/Flappy manifests must also be refreshed with their existing scripts when those runtimes change. CI refuses mismatched checksums rather than silently rewriting them. Local build metadata has a null commit; the clean CI image injects the actual full commit and each site's source snapshot.
 
@@ -58,7 +59,7 @@ Dune II includes its compiled WebAssembly, original runtime data, complete corre
 
 ## Build and deploy
 
-The sole active publisher is [publish-remastered-image.yml](.github/workflows/publish-remastered-image.yml). It tests all five games, verifies the combined runtime, builds linux/amd64 and linux/arm64, publishes **ghcr.io/michalmedvecky/remastered**, and smoke-tests the actual read-only non-root container. The three former publishers are retired outside the active workflow directory.
+The sole active publisher is [publish-remastered-image.yml](.github/workflows/publish-remastered-image.yml). It tests all six games, verifies the combined runtime, builds linux/amd64 and linux/arm64, publishes **ghcr.io/michalmedvecky/remastered**, and smoke-tests the actual read-only non-root container. The three former publishers are retired outside the active workflow directory.
 
 [DEPLOYER.md](DEPLOYER.md) is the independent deployer's handoff for **remastered.500miles.cz**, explicit cluster/TLS/image inputs, backups, acceptance and removal of the old applications by a reviewed exact allowlist. This preparation does not execute a cluster rollout or delete live resources. Original source files, old releases and research data are retained.
 

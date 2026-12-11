@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshotSHA256": "881af812a49df426cf1f7a08881569732349c3e0635ad28909f97fdee71f93e0",
+  "snapshotSHA256": "43df02c61e1bd215e7a8bd77c13b723c2e82586288882dff8b62608aafb4a150",
   "sites": {
     "dune2": {
       "schemaVersion": 1,
@@ -4480,9 +4480,23 @@
         }
       }
     },
+    "moorhuhn": {
+      "schemaVersion": 1,
+      "snapshotSHA256": "36a44c180e7bc6d07b5204efb2c551bfebb4dbb6ee4f32a3f7425098c38b7963",
+      "excluded": [
+        "build.json (injected per build)",
+        "private/redundant source files"
+      ],
+      "files": {
+        "index.html": {
+          "sha256": "97b06c42c29bd0d679e5874f109db3a71956e766a2f5ac1cd2ff5f242d7eb77f",
+          "size": 21315449
+        }
+      }
+    },
     "portal": {
       "schemaVersion": 1,
-      "snapshotSHA256": "eb23ab4cdbeee8f112fa011e135329eca8cf39ac1e9a31cc7921754f28e6f495",
+      "snapshotSHA256": "98563124aff9f04c37b84b3fc4cd3ddf36bd99e17d32bbd848ef2bea2ff1b863",
       "excluded": [
         "build.json (injected per build)",
         "private/redundant source files"
@@ -4499,6 +4513,10 @@
         "assets/ga.png": {
           "sha256": "8de46cdb3b7c4f3e0d675dabfa1ca34a2521419281df434eaa5272752635cd27",
           "size": 1919556
+        },
+        "assets/moorhuhn.png": {
+          "sha256": "4d186ddbae8995b568ff5ccb6d30a278ea0d37d4ea0a78f84328c70c53b86dad",
+          "size": 140840
         },
         "assets/pre2.png": {
           "sha256": "a80f57d8f9e48b73be1d55dcd218fd42750bb07a5149edeb902db8b42227a179",
@@ -4517,8 +4535,8 @@
           "size": 209
         },
         "index.html": {
-          "sha256": "4030dea83b90a2d1096273f6d7eb62e14657ea3c67d4fa47aa2e779fb2fe24e6",
-          "size": 6422
+          "sha256": "ea15eb39afa196c27fada637e2081982becfc0d2ba0de8947f842cd3afd1700a",
+          "size": 6969
         },
         "style.css": {
           "sha256": "e6c46b1cc4408dc63523773fdf829eadac82ad739bc7b51969dae8e9ea3e5b54",

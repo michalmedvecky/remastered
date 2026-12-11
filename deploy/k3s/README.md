@@ -1,6 +1,6 @@
 # k3s manifests for the unified Remastered application
 
-`workload.template.json` and `ingress.template.json` are the actual inputs to the existing [validated renderer](../render.mjs). They describe one Deployment, one ClusterIP Service and an optional TLS Ingress. The image serves the portal plus `/pre2/`, `/ga/`, `/flappy/`, `/tappy/` and `/dune2/`. No second Dune deployment, prefix rewrite, PVC or controller installation is required.
+`workload.template.json` and `ingress.template.json` are the actual inputs to the existing [validated renderer](../render.mjs). They describe one Deployment, one ClusterIP Service and an optional TLS Ingress. The image serves the portal plus `/pre2/`, `/ga/`, `/flappy/`, `/tappy/`, `/dune2/` and `/moorhuhn/`. No second Dune deployment, prefix rewrite, PVC or controller installation is required.
 
 The checked-in templates contain `__PLACEHOLDER__` values and must not be applied directly. Obtain the successful Remastered CI image digest and the operator's exact context, namespace and existing TLS/ingress settings, then render locally:
 

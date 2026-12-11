@@ -1,0 +1,14 @@
+{
+  "name": "moorhuhn-remastered",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node tools/build-collection.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "verify": "node tools/verify-package.mjs"
+  }
+}
