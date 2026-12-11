@@ -1,0 +1,5 @@
+# Decoded legacy resource bytes must survive checkout without text conversion.
+moorhuhn/assets/*.raw binary
+moorhuhn/assets/*.dat binary
+moorhuhn/assets/*.pal binary
+moorhuhn/assets/*.wav binary
