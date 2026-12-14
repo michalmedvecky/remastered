@@ -14,4 +14,4 @@ for(const[name,resource]of Object.entries(data.resources)){const bytes=await fs.
 const script=html.match(/<script type="module">([\s\S]*?)<\/script>/)?.[1];if(!script||/^\s*(import|export)\s/m.test(script)||html.includes('src="src/app.mjs"')||html.includes('<!-- BUILD_INFO -->'))throw Error('Standalone bundling incomplete');
 if(info&&!html.includes(info.commitUrl))throw Error('GitHub commit link missing');
 await verifyHD();
-console.log('Verified 845 independent HD frames, standalone HTML, 61 embedded asset hashes, source snapshot and '+(info?'release commit':'explicit local identity'));
+console.log('Verified 845 remaster frame bindings, standalone HTML, 61 embedded asset hashes, source snapshot and '+(info?'release commit':'explicit local identity'));

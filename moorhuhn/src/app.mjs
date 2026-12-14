@@ -42,5 +42,5 @@ function frame(now){requestAnimationFrame(frame);if(!renderer||mode==='loading')
   // Read-only debugging surface, useful for local fidelity review and browser checks.
   globalThis.moorhuhn={mode,model,renderer,scene,assets,sound,display};
 }
-try{assets=await loadAssets((count,total)=>{loading.textContent='Loading original assets · '+count+' / '+total;});let hdAssets;try{hdAssets=await loadHDAssets((count,total)=>{loading.textContent='Loading HD frames · '+count+' / '+total;});}catch(error){console.warn('HD assets unavailable',error);}
+try{assets=await loadAssets((count,total)=>{loading.textContent='Loading original assets · '+count+' / '+total;});let hdAssets;try{hdAssets=await loadHDAssets((count,total)=>{loading.textContent='Loading remaster artwork · '+count+' / '+total;},assets);}catch(error){console.warn('HD assets unavailable',error);}
   display=new HDPresenter(document.querySelector('#hd'),canvas,document.querySelector('#graphics'),graphicsStorage,hdAssets);renderer=new IndexedRenderer(assets);renderer.hd=display;sound=new SoundBank(assets);model=new GameModel(assets.data);titleRandom=new LegacyRandom(assets.data.rngSeedWords,0);renderer.pixels.fill(0);beginTransition('main.raw','tabel1','title');loading.hidden=true;status.textContent='Space to skip the reveal';requestAnimationFrame(frame);}catch(error){showError(error);}

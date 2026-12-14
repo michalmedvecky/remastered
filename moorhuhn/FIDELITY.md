@@ -37,6 +37,8 @@ This is a new JavaScript implementation using decoded source assets and static o
 
 The original analysis documented one decompiler failure and residual indirect/generated-code uncertainties. This reconstruction preserves recoverable gameplay; it does not claim complete original source recovery or frame-identical emulator validation.
 
-## HD presentation
+## Remaster presentation
 
-All 44 graphics banks and 845 source frames have independently upscaled 3× bitmap files. The HD compositor draws these images directly at 1920 × 1440; it does not filter the completed indexed framebuffer. Original pixel data still determine hits, model state and animation indices, and Original mode remains available. See [HD-GRAPHICS.md](HD-GRAPHICS.md) for generation evidence, alpha treatment, complete inventory and browser memory requirements.
+All 44 graphics banks and 845 logical animation slots have newly authored 3× bitmap files. The compositor draws these images directly at 1920 × 1440. Flight, fall and portrait poses are mapped across the original frame slots; rotations, tinting, font glyphs and interface elements are generated from new sources. This is not a claim of 845 separately illustrated poses.
+
+Original mode still uses original indexed pixels and collision silhouettes. Remaster mode uses new silhouettes, downsampled to the original logical dimensions and quantized to the original numeric palette. The selection algorithm retains strict bounding boxes, first actor ordering, previous-frame selection and palette-value equality, including same-color occlusion quirks. The artwork therefore changes the exact contour of a hittable target. Original timing, scoring, actor state machine, animation indices, scrolling, reload rules, sounds and source bytes remain unchanged. See [HD-GRAPHICS.md](HD-GRAPHICS.md).

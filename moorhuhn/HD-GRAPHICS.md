@@ -1,33 +1,21 @@
-# Independent HD assets
+# Newly authored remaster graphics
 
-All **44** original graphic resource banks and **845** stored frames (including font glyphs and source-unused frames) have individually upscaled bitmap assets. They live in `hd/frames/`, indexed by `hd/manifest.json`; `hd/gallery.html` lets reviewers inspect any bank/frame. The game composes these images directly into a 1920 × 1440 Canvas2D surface. There is no final-frame upscale, shader or image filter. Every PNG/WebP is already three times its original frame dimensions.
+The game draws independent assets into a 1920 × 1440 Canvas2D surface, with no filter on the completed framebuffer. New landscape layers, hen animations, props, menu panels, glyphs, HUD, transition masks and cursors cover all **44 banks and 845 logical source frame bindings**, plus 16 derived mask/tint images. Inspect them in [the gallery](hd/gallery.html).
 
-## Offline generation
+## Artwork and provenance
 
-The process runs entirely on the Mac. Real-ESRGAN `realesr-general-x4v3` performs 4× neural inference, then each frame is cropped out and resampled to its final 3× dimensions. A 40-source-pixel gutter separates frames, exceeding the compact network's 34-pixel convolution radius. Large panoramic resources are split with contextual padding and reassembled before delivery. Identical weights/process settings apply to every animation frame; temporal consistency is constrained by this deterministic processing but was not measured against the original Windows runtime.
+`remaster-source/approved/` retains the approved new landscape and eight aligned flight poses. `remaster-source/generated/` retains 17 newly generated source images: landscape components, props, eight falling poses and eight portrait poses. [prompts.json](remaster-source/prompts.json) records the prompts. Only the newly authored approved references were sent for generation; original game artwork was not uploaded or used as raster input.
 
-The 32 input atlases map back to every pixel of every source frame in `hd-source/atlas-layout.json`. `hd-source/inference-0.json` and `inference-1.json` record all input/output hashes, the weights hash, local MPS half-precision device and runtime version. Model weights and the BSD-3-Clause architecture attribution are retained for reproducibility. No source artwork was uploaded to an external processing service. The attempted external upload was rejected before upload initialization; generation proceeded locally.
+`tools/build-remaster-assets.mjs` cleans source transparency, slices sheets, composes parallax layers and maps these key poses to the original animation slots. Mirroring and rotations supply directional and prop animations. Menus, fonts and cursors use newly drawn Canvas graphics. Eight flight poses are reused in nineteen logical frames at three sizes; this is intentionally **not** 845 independently illustrated poses. Per-bank `artRecipe` fields describe the mappings. The manifest hashes all 26 retained source files, each delivered bitmap and the silhouette package. Earlier upscale tooling and evidence under `hd-source/` describe the retired presentation, not this generation pipeline.
 
-Transparent RGB is dilated from each frame's nearest opaque pixels before inference, avoiding a magenta fringe. Original transparent-index masks are independently resized into alpha and applied after inference, so the model cannot invent opaque hit silhouettes. Original indexed bytes continue to control hit testing. Lossless PNG masters for all 845 frames are retained locally under `hd-source/masters/` and supplied separately as `moorhuhn-HD-assets.zip`. Web delivery retains PNG for small sprites/fonts and uses quality-96 WebP with alpha quality 100 for large frames; delivery totals about 30 MB. These are actual image files, not runtime reconstruction of the completed framebuffer.
+## Gameplay and hit silhouettes
 
-## Compositing and preserved behavior
+The original indexed renderer and its data remain intact for Original mode. A second indexed buffer follows the new artwork. It downscales and quantizes each new bitmap to the original resource dimensions and numeric palette; new transparency determines its silhouettes. `hd/hit-data.deflate` contains these indexed banks, embedded in the HTML and also served as a sidecar.
 
-`src/hd.mjs` paints each asset/frame with image smoothing disabled at 1:1 target pixels. Six landscape layers retain their original scroll factors, integer truncation, vertical recoil and wrap. Shield-bank replacement is composed before alpha blending and applies only to the first physical copy. Sprites, holes, shell frames, score/time glyphs, popups, cursors, title/results panels and all stored animation frames use their corresponding independent files. Fifteen transition alpha images retain the original mask addressing, including its terminal row-overread; the results tint derives from the recovered palette LUT while retaining enhanced artwork detail.
+Remaster selection runs the original strict-bounds, palette-equality loop against the new buffer. First actor order, previous-frame selection, same-color occlusion behavior, foreground shield substitution and wrap quirks remain. Exact target contours follow new art, so they differ from Original. Timing, movement, scoring, reload behavior, actor state transitions, audio and original input assets remain unchanged. Both buffers are updated throughout play; switching graphics never resets the round.
 
-The indexed renderer runs alongside the HD compositor for unchanged 640 × 480 hit selection and the Original display option. Mouse coordinates, previous-frame targeting, model timing, animation indices, sound and original resource bytes are unchanged. The non-interactive HD overlay leaves input on the original canvas. HD / Original switches without resetting the round, including during transitions. No WebGL context is required. If HD assets cannot decode, the game explicitly indicates their unavailability and keeps the original surface playable.
+## Rebuild and verification
 
-All HD files decode with bounded concurrency before play; the decoded artwork is about 535 MB before browser cache eviction, so this mode has a larger memory footprint. Original mode shares the loaded bank; it is not advertised as a low-memory launch. The single HTML embeds original bytes and the HD manifest, and requires its adjacent `hd/` sidecar for HD rendering.
+Install the pinned Node dependencies in this directory. Run `node tools/build-remaster-assets.mjs`, `node tools/create-hd-review.mjs`, `npm run build`, then `npm run verify` and `npm test`. From the collection root, update the portal capture with `node moorhuhn/tools/capture-preview.mjs`, regenerate the snapshot with `npm run snapshot`, and run collection verification/tests.
 
-## Reproduction and checks
-
-Install `tools/upscale-requirements.txt` in a Python virtual environment and the game directory's pinned Node development dependencies. From `moorhuhn/`:
-
-1. `node tools/prepare-hd-atlases.mjs`
-2. `python tools/upscale-hd-atlases.py --end 1`
-3. `python tools/upscale-hd-atlases.py --start 1`
-4. `node tools/export-hd-assets.mjs`
-5. `node tools/optimize-hd-assets.mjs`
-6. `node tools/create-hd-review.mjs`
-7. `npm run build`; from the collection root run `npm run snapshot` and `npm run verify`.
-
-`tests/hd.test.mjs` and `tools/verify-hd-assets.mjs` check all 845 source mappings, image dimensions/hashes, 16 derived images, inference evidence, direct per-frame drawing, background/shield wrapping, mask/tint use, switching and unchanged indexed framebuffer/targeting. Reproducibility on another GPU can have rounding differences; hashes identify the delivered artifacts, not a promise of cross-device bit identity. Inference intermediates and PNG masters are reproducible local outputs excluded from Git; final delivery images, manifest, model and evidence are retained.
+The builder uses retained new artwork, not an external image-generation request. The gallery and image hashes allow all stored frames to be reviewed. Tests cover dimensions/hashes, source provenance, silhouette offsets, actual per-asset drawing, foreground wrapping, masks/tint, switching, unchanged Original rendering and palette-based selection against new silhouettes. Browsers decode the 861 bitmaps with bounded concurrency before play; the decoded bank remains large (roughly 535 MB) and Original switching does not unload it. If new assets fail to load, the original game remains playable with an explicit unavailable label.

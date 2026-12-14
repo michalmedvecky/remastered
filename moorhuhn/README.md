@@ -1,6 +1,6 @@
 # Moorhuhn
 
-HD uses 845 independently upscaled bitmap frames from all 44 graphic banks, composed at 1920 × 1440 with an instant HD / Original switch. Landscape layers, animations, menus, mask phases, HUD and cursor use actual HD files, while original indexed pixels still control hits. See [HD-GRAPHICS.md](HD-GRAPHICS.md) and the [asset gallery](hd/gallery.html).
+The remaster uses newly authored countryside layers, a new brown comic hen, animated props, menus, fonts and HUD at 1920 × 1440. All 44 resource banks and 845 logical frame slots are bound to new artwork; eight flight key poses, eight falling poses and eight portrait poses are reused across source animation slots and sizes. Switch between Remaster and Original during play. See [HD-GRAPHICS.md](HD-GRAPHICS.md) and the [asset gallery](hd/gallery.html).
 
 Playable reconstruction of the supplied 1998 Windows PE32 game, using 61 decoded original resources and statically recovered mechanics. No original executable or emulator is run. Original EXE/DAT files and private analysis are not included.
 

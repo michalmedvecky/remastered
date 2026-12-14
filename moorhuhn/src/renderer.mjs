@@ -17,13 +17,13 @@ export class IndexedRenderer {
     const result={w,h,rows,base,bytes};this.cache.set(key,result);return result;
   }
   blit(name,x,y,frame=0,transparent=18,width=null,height=null){if(!this.raw[name])return;x=Math.trunc(x);y=Math.trunc(y);const s=this.spans(name,frame,transparent,width,height);if(x>=640||y>=480||x+s.w<=0||y+s.h<=0)return;
-    this.hd?.blit(name,x,y,frame);
+    this.hd?.blit(name,x,y,frame,transparent,width,height);
     const y0=Math.max(0,-y),y1=Math.min(s.h,480-y);
     for(let sy=y0;sy<y1;sy++){const row=s.rows[sy],src=s.base+sy*s.w,dst=(sy+y)*640+x;for(let j=0;j<row.length;j+=2){const lo=Math.max(row[j],-x),hi=Math.min(row[j+1],640-x);if(hi>lo)this.pixels.set(s.bytes.subarray(src+lo,src+hi),dst+lo);}}
   }
   actor(a){if(a?.active&&(a.state<=15||a.state>=20&&a.state<=36||[50,51,53,54,55,56].includes(a.state)))this.blit(a.asset,a.x,a.y,a.frame,18,a.width,a.height);}
   pixel(a,x,y){const sx=x-Math.trunc(a.x),sy=y-Math.trunc(a.y);if(sx<0||sy<0||sx>=a.width||sy>=a.height)return 18;return this.raw[a.asset]?.[a.frame*a.width*a.height+sy*a.width+sx]??18;}
-  select(model){const x=model.aim.x+16,y=model.aim.y+16;model.selected=-1;if(model.aim.y>463||x<0||x>=640||y<0||y>=480)return;
+  select(model){if(this.hd?.hitRenderer&&this.hd.mode==='hd')return this.hd.select(model);const x=model.aim.x+16,y=model.aim.y+16;model.selected=-1;if(model.aim.y>463||x<0||x>=640||y<0||y>=480)return;
     const screen=this.pixels[y*640+x];for(let i=0;i<32;i++){const a=model.actors[i];if(!a?.active||a.state>=20)continue;const ax=Math.trunc(a.x),ay=Math.trunc(a.y);if(x>ax&&x<ax+a.width&&y>ay&&y<ay+a.height){const p=this.pixel(a,x,y);if(p!==18&&p===screen){model.selected=i;return;}}}
   }
   background(name,sourceX=0){this.hd?.background(name,sourceX);const bytes=this.raw[name],g=this.data.resources[name];const h=Math.min(480,g.height);sourceX=Math.trunc(sourceX);for(let y=0;y<h;y++)this.pixels.set(bytes.subarray(y*g.width+sourceX,y*g.width+sourceX+640),y*640);}
