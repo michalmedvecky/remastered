@@ -1,0 +1,21 @@
+{
+  "model": "Real-ESRGAN realesr-general-x4v3",
+  "modelSHA256": "8dc7edb9ac80ccdc30c3a5dca6616509367f05fbc184ad95b731f05bece96292",
+  "device": "mps",
+  "torch": "2.15.0",
+  "half": true,
+  "scale": 4,
+  "tile": 256,
+  "overlap": 40,
+  "networkUploads": false,
+  "atlases": [
+    {
+      "atlas": "atlas-00.png",
+      "inputSHA256": "10dd53a3100320bab6c46da490b99ee86222ad12a7e5d9d0cce636774e2cb72a",
+      "outputSHA256": "185f35ede900c2d8f4c2f18792bbed754f9f2f9c7eca08a5ffe010235270e178",
+      "width": 4096,
+      "height": 4096,
+      "seconds": 2.49
+    }
+  ]
+}

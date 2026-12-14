@@ -1,11 +1,12 @@
 import {F,LegacyRandom} from './model.mjs';
 export class MaskTransition {
   constructor(renderer,table,source=null){this.r=renderer;this.table=table;this.source=source;this.phase=Array.from({length:32},(_,i)=>-2*i);this.xy=Array.from({length:32},()=>[0,0]);this.counter=0;this.done=false;}
-  finish(){if(this.source)this.r.screen(this.source);else this.r.pixels.fill(0);this.done=true;}
+  finish(){if(this.source)this.r.screen(this.source);else{this.r.pixels.fill(0);this.r.hd?.clear();}this.done=true;}
   step(skip=false){if(skip){this.finish();return;}const mask=this.r.raw['mask.raw'],source=this.source?this.r.raw[this.source]:null;
     for(let i=0;i<32;i++){if(this.phase[i]<14)this.phase[i]++;if(this.counter<300){if(this.phase[i]===0){this.counter++;this.xy[i]=[this.table.x[this.counter]??0,this.table.y[this.counter]??0];}else if(this.phase[i]===14&&this.counter!==299){this.counter++;this.phase[i]=0;this.xy[i]=[this.table.x[this.counter]??0,this.table.y[this.counter]??0];}}
       const phase=this.phase[i];if(phase<0)continue;const [px,py]=this.xy[i];for(let y=0;y<32;y++)for(let x=0;x<32;x++){// phase14 reads the following row's tile; final out-of-bounds byte remains unset.
         const index=y*448+phase*32+x,sx=px+x,sy=py+y;if(index<mask.length&&mask[index]===50&&sx>=0&&sx<640&&sy>=0&&sy<480)this.r.pixels[sy*640+sx]=source?source[sy*640+sx]:0;}}
+    this.r.hd?.mask(this.source,this.phase,this.xy);
     if(this.phase.every(p=>p===14))this.finish();
   }
 }

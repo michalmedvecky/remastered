@@ -15,3 +15,8 @@ dune2/native/data/
 dune2/test-results/
 **/__pycache__/
 **/*.pyc
+
+# Reproducible intermediate upscaler tensors/atlases; ship final HD PNGs.
+moorhuhn/hd-source/input/
+moorhuhn/hd-source/generated/
+moorhuhn/hd-source/masters/

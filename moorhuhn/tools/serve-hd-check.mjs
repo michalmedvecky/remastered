@@ -1,4 +1,0 @@
-// Manual GPU integration check; never copied to the public distribution.
-import http from 'node:http';import{readFile}from'node:fs/promises';
-const port=Number(process.env.PORT||6005);const routes={'/':['../tests/hd-browser.html','text/html'],'/hd.mjs':['../src/hd.mjs','text/javascript']};
-const server=http.createServer(async(req,res)=>{const entry=routes[new URL(req.url,'http://localhost').pathname];if(!entry){res.writeHead(404);res.end();return;}try{res.setHeader('content-type',entry[1]);res.setHeader('cache-control','no-store');res.end(await readFile(new URL(entry[0],import.meta.url)));}catch{res.writeHead(500);res.end();}});server.listen(port,'127.0.0.1',()=>console.log('HD GPU checks: http://127.0.0.1:'+port+'/'));for(const signal of['SIGINT','SIGTERM'])process.on(signal,()=>server.close());

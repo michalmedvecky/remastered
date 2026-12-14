@@ -39,4 +39,4 @@ The original analysis documented one decompiler failure and residual indirect/ge
 
 ## HD presentation
 
-The optional full-frame HD presentation reconstructs 640 × 480 into 1920 × 1440 after indexed compositing and hit selection. It changes no model state or resource bytes. Original mode remains available. See [HD-GRAPHICS.md](HD-GRAPHICS.md) for exact filter, complete-scene coverage and compatibility/context-loss behavior. This is an upscale of existing artwork; new high-resolution painted detail is not claimed.
+All 44 graphics banks and 845 source frames have independently upscaled 3× bitmap files. The HD compositor draws these images directly at 1920 × 1440; it does not filter the completed indexed framebuffer. Original pixel data still determine hits, model state and animation indices, and Original mode remains available. See [HD-GRAPHICS.md](HD-GRAPHICS.md) for generation evidence, alpha treatment, complete inventory and browser memory requirements.

@@ -1,15 +1,33 @@
-# Complete graphics upscale
+# Independent HD assets
 
-HD is enabled by default and reconstructs the complete 640 × 480 composited frame into a real 1920 × 1440 framebuffer. Its 3× scale preserves 4:3 without stretching or cropping. The wider page and fullscreen view can display the higher resolution. The HD / Original button switches instantly, persists the preference when browser storage is available and does not reset a round.
+All **44** original graphic resource banks and **845** stored frames (including font glyphs and source-unused frames) have individually upscaled bitmap assets. They live in `hd/frames/`, indexed by `hd/manifest.json`; `hd/gallery.html` lets reviewers inspect any bank/frame. The game composes these images directly into a 1920 × 1440 Canvas2D surface. There is no final-frame upscale, shader or image filter. Every PNG/WebP is already three times its original frame dimensions.
 
-This is a faithful graphics upscale, not AI repainting or newly invented texture detail. The WebGL2 shader uses separable Catmull–Rom bicubic reconstruction with a 4×4 source neighbourhood and a nearest-2×2 colour bound to suppress ringing around letters and silhouettes. Only the completed frame is filtered: all six landscape layers, sprites at every depth and animation frame, foreground occlusion, holes, shield banks, shell animation, score/time glyphs, popups, cursor, title/results panels and mask transitions receive the same treatment. All 44 `.raw` graphic resources are eligible through the existing renderer; unused original resources are not turned into new gameplay.
+## Offline generation
 
-The indexed framebuffer and palette-based hit selection remain at 640 × 480. Mouse/touch coordinates, previous-frame targeting, scoring, camera movement, model timing, sound and original resources are unchanged. The HD canvas is an aria-hidden, non-interactive overlay. The original canvas continues rendering beneath it and remains the keyboard/pointer target.
+The process runs entirely on the Mac. Real-ESRGAN `realesr-general-x4v3` performs 4× neural inference, then each frame is cropped out and resampled to its final 3× dimensions. A 40-source-pixel gutter separates frames, exceeding the compact network's 34-pixel convolution radius. Large panoramic resources are split with contextual padding and reassembled before delivery. Identical weights/process settings apply to every animation frame; temporal consistency is constrained by this deterministic processing but was not measured against the original Windows runtime.
 
-If WebGL2 is absent, a 1920 × 1440 Canvas2D compatibility path uses the browser's image smoothing (high-quality where supported); it is not claimed to match the bicubic shader exactly. A shader failure or lost GPU context reveals the working original canvas immediately. Context restoration rebuilds GPU resources; the overlay reappears only after rendering a valid frame. Original mode skips all HD upload/draw work. No GPU readback occurs during normal play.
+The 32 input atlases map back to every pixel of every source frame in `hd-source/atlas-layout.json`. `hd-source/inference-0.json` and `inference-1.json` record all input/output hashes, the weights hash, local MPS half-precision device and runtime version. Model weights and the BSD-3-Clause architecture attribution are retained for reproducibility. No source artwork was uploaded to an external processing service. The attempted external upload was rejected before upload initialization; generation proceeded locally.
 
-`src/hd.mjs` contains the shader, presenter and independent CPU reference used by `tools/capture-preview.mjs` for the portal's 1920 × 1440 preview. The CPU reference never runs in the game loop. `tests/hd.test.mjs` checks colour reconstruction, source-centre registration, borders, ringing bounds, mode persistence, compatibility rendering and loss fallback. Original payload hashes remain covered by `tests/game.test.mjs` and the package verifier.
+Transparent RGB is dilated from each frame's nearest opaque pixels before inference, avoiding a magenta fringe. Original transparent-index masks are independently resized into alpha and applied after inference, so the model cannot invent opaque hit silhouettes. Original indexed bytes continue to control hit testing. Lossless PNG masters for all 845 frames are retained locally under `hd-source/masters/` and supplied separately as `moorhuhn-HD-assets.zip`. Web delivery retains PNG for small sprites/fonts and uses quality-96 WebP with alpha quality 100 for large frames; delivery totals about 30 MB. These are actual image files, not runtime reconstruction of the completed framebuffer.
 
-## GPU verification
+## Compositing and preserved behavior
 
-Run `node moorhuhn/tools/serve-hd-check.mjs`, then open its printed localhost URL. The manual integration page compares every channel of a deterministic 1920 × 1440 GPU frame against the CPU reference, then exposes context-loss/restoration controls. It is not shipped in `dist/`. Browser QA passed with WebGL2: all 11,059,200 channel bytes differed by at most 1 (8-bit rounding), and loss/restoration revealed the original then restored a valid HD frame. The actual game was also checked through title, gameplay, firing, scrolling, live graphics switching and the results screen with no browser warnings/errors.
+`src/hd.mjs` paints each asset/frame with image smoothing disabled at 1:1 target pixels. Six landscape layers retain their original scroll factors, integer truncation, vertical recoil and wrap. Shield-bank replacement is composed before alpha blending and applies only to the first physical copy. Sprites, holes, shell frames, score/time glyphs, popups, cursors, title/results panels and all stored animation frames use their corresponding independent files. Fifteen transition alpha images retain the original mask addressing, including its terminal row-overread; the results tint derives from the recovered palette LUT while retaining enhanced artwork detail.
+
+The indexed renderer runs alongside the HD compositor for unchanged 640 × 480 hit selection and the Original display option. Mouse coordinates, previous-frame targeting, model timing, animation indices, sound and original resource bytes are unchanged. The non-interactive HD overlay leaves input on the original canvas. HD / Original switches without resetting the round, including during transitions. No WebGL context is required. If HD assets cannot decode, the game explicitly indicates their unavailability and keeps the original surface playable.
+
+All HD files decode with bounded concurrency before play; the decoded artwork is about 535 MB before browser cache eviction, so this mode has a larger memory footprint. Original mode shares the loaded bank; it is not advertised as a low-memory launch. The single HTML embeds original bytes and the HD manifest, and requires its adjacent `hd/` sidecar for HD rendering.
+
+## Reproduction and checks
+
+Install `tools/upscale-requirements.txt` in a Python virtual environment and the game directory's pinned Node development dependencies. From `moorhuhn/`:
+
+1. `node tools/prepare-hd-atlases.mjs`
+2. `python tools/upscale-hd-atlases.py --end 1`
+3. `python tools/upscale-hd-atlases.py --start 1`
+4. `node tools/export-hd-assets.mjs`
+5. `node tools/optimize-hd-assets.mjs`
+6. `node tools/create-hd-review.mjs`
+7. `npm run build`; from the collection root run `npm run snapshot` and `npm run verify`.
+
+`tests/hd.test.mjs` and `tools/verify-hd-assets.mjs` check all 845 source mappings, image dimensions/hashes, 16 derived images, inference evidence, direct per-frame drawing, background/shield wrapping, mask/tint use, switching and unchanged indexed framebuffer/targeting. Reproducibility on another GPU can have rounding differences; hashes identify the delivered artifacts, not a promise of cross-device bit identity. Inference intermediates and PNG masters are reproducible local outputs excluded from Git; final delivery images, manifest, model and evidence are retained.

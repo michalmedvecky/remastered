@@ -1,56 +1,12 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import {HD_WIDTH,HD_HEIGHT,cubicWeights,upscaleRgba,HDPresenter} from '../src/hd.mjs';
-
-test('HD preserves the original 4:3 aspect at exactly three times each axis',()=>{
-  assert.equal(HD_WIDTH,1920);assert.equal(HD_HEIGHT,1440);assert.equal(HD_WIDTH/HD_HEIGHT,4/3);
-});
-test('reconstruction weights preserve constant colour and interpolate source centres',()=>{
-  assert.deepEqual(cubicWeights(0),[0,1,0,0]);
-  assert.deepEqual(cubicWeights(.5),[-.0625,.5625,.5625,-.0625]);
-  for(let n=0;n<=100;n++)assert(Math.abs(cubicWeights(n/100).reduce((a,b)=>a+b,0)-1)<1e-12);
-  const image=new Uint8ClampedArray(3*2*4);for(let i=0;i<image.length;i+=4)image.set([31,127,241,255],i);
-  const before=image.slice(),hd=upscaleRgba(image,3,2);
-  for(let i=0;i<hd.length;i+=4)assert.deepEqual([...hd.subarray(i,i+4)],[31,127,241,255]);
-  assert.deepEqual(image,before);
-});
-test('each 3x block centre retains its original pixel, with correct top/bottom orientation',()=>{
-  const source=Uint8ClampedArray.from([255,0,0,255,0,255,0,255,0,0,255,255,23,59,101,255]),output=upscaleRgba(source,2,2);
-  for(let y=0;y<2;y++)for(let x=0;x<2;x++)assert.deepEqual(output.slice(((y*3+1)*6+x*3+1)*4,((y*3+1)*6+x*3+1)*4+4),source.slice((y*2+x)*4,(y*2+x)*4+4));
-});
-test('single-pixel images clamp all edges and interpolation never rings beyond nearest colours',()=>{
-  assert.deepEqual([...upscaleRgba(Uint8ClampedArray.from([7,13,211,255]),1,1)],Array.from({length:9},()=>[7,13,211,255]).flat());
-  const image=Uint8ClampedArray.from([40,40,40,255,180,180,180,255]),hd=upscaleRgba(image,2,1);
-  for(let i=0;i<hd.length;i+=4){assert(hd[i]>=40&&hd[i]<=180);assert.equal(hd[i+3],255);}
-  assert(hd.some((v,i)=>i%4===0&&v>40&&v<180),'real reconstructed subpixels, not nearest-neighbour repetition');
-});
-test('invalid input cannot allocate a wrong-sized or unbounded HD framebuffer',()=>{
-  for(const args of[[new Uint8Array(4),0,1],[new Uint8Array(4),1,1,0],[new Uint8Array(4),1,1,5],[new Uint8Array(3),1,1]])assert.throws(()=>upscaleRgba(...args),RangeError);
-});
-
-function fixture({unavailable=false,storageThrows=false}={}){
-  const handlers={},attrs={},calls=[];
-  const context={drawImage(...args){calls.push(args);}};
-  const canvas={hidden:true,dataset:{},addEventListener(name,fn){handlers[name]=fn;},getContext(type){return type==='2d'&&!unavailable?context:null;}};
-  const button={addEventListener(name,fn){handlers['button:'+name]=fn;},setAttribute(name,value){attrs[name]=value;}};
-  const values=new Map(),storage={getItem(key){if(storageThrows)throw Error('Storage blocked');return values.get(key);},setItem(key,value){if(storageThrows)throw Error('Storage blocked');values.set(key,value);}};
-  return{canvas,button,storage,handlers,attrs,calls,context,source:{width:640,height:480},values};
-}
-test('Canvas compatibility mode covers the whole frame and never receives gameplay state',()=>{
-  const f=fixture(),p=new HDPresenter(f.canvas,f.source,f.button,f.storage);
-  assert.equal(p.backend,'canvas2d');assert.equal(p.mode,'hd');assert.equal(f.canvas.hidden,true);
-  p.present(new Uint8ClampedArray(640*480*4));assert.equal(f.canvas.hidden,false);
-  assert.deepEqual(f.calls,[[f.source,0,0,1920,1440]]);assert.equal(f.context.imageSmoothingEnabled,true);assert.equal(f.context.imageSmoothingQuality,'high');
-  f.handlers['button:click']();assert.equal(f.canvas.hidden,true);assert.equal(f.attrs['aria-pressed'],'false');assert.equal(f.values.get('moorhuhn.graphics'),'original');
-  p.present();assert.equal(f.calls.length,1);
-  f.handlers['button:click']();assert.equal(f.canvas.hidden,true);p.present();assert.equal(f.canvas.hidden,false);assert.equal(f.calls.length,2);
-});
-test('saved Original preference and blocked storage both remain playable',()=>{
-  const saved=fixture();saved.values.set('moorhuhn.graphics','original');const p=new HDPresenter(saved.canvas,saved.source,saved.button,saved.storage);assert.equal(p.mode,'original');assert.equal(saved.canvas.hidden,true);
-  const blocked=fixture({storageThrows:true});const q=new HDPresenter(blocked.canvas,blocked.source,blocked.button,blocked.storage);assert.equal(q.mode,'hd');q.setMode('original');assert.equal(q.mode,'original');assert.throws(()=>q.setMode('invented'),RangeError);
-});
-test('GPU absence and context loss keep original canvas available instead of a black game',()=>{
-  const f=fixture({unavailable:true}),p=new HDPresenter(f.canvas,f.source,f.button,f.storage);
-  assert.equal(p.backend,'original');p.present();assert.equal(f.canvas.hidden,true);assert.match(f.button.textContent,/unavailable/);
-  const c=fixture(),q=new HDPresenter(c.canvas,c.source,c.button,c.storage);q.present();let prevented=false;c.handlers.webglcontextlost({preventDefault(){prevented=true;}});assert(prevented);assert.equal(c.canvas.hidden,true);q.present();assert.equal(c.calls.length,1);assert.equal(q.mode,'hd');
-});
+import test from 'node:test';import assert from'node:assert/strict';import{readFile}from'node:fs/promises';import{HDPresenter,HD_WIDTH,HD_HEIGHT}from'../src/hd.mjs';import{verifyHD}from'../tools/verify-hd-assets.mjs';import{IndexedRenderer}from'../src/renderer.mjs';import{GameModel}from'../src/model.mjs';
+const root=new URL('../',import.meta.url),manifest=JSON.parse(await readFile(new URL('hd/manifest.json',root))),data=JSON.parse(await readFile(new URL('assets/game-data.json',root))),raw={};for(const name of Object.keys(data.resources))raw[name]=new Uint8Array(await readFile(new URL('assets/'+name,root)));
+function fixture(){const calls=[],handlers={},attributes={},images=new Map();for(const r of Object.values(manifest.resources))for(const row of r.images)images.set(row.src,{src:row.src});for(const row of[manifest.derived.scoreRecolor,...manifest.derived.maskPhases])images.set(row.src,{src:row.src});const context={drawImage(...args){calls.push(args);},fillRect(){},clearRect(){}};const canvas={dataset:{},getContext(){return context;},addEventListener(){}};const button={addEventListener(name,fn){handlers[name]=fn;},setAttribute(name,value){attributes[name]=value;}};const values=new Map(),storage={getItem:k=>values.get(k),setItem:(k,v)=>values.set(k,v)},source={id:'ORIGINAL_FRAMEBUFFER_MUST_NOT_BE_DRAWN'};const presenter=new HDPresenter(canvas,source,button,storage,{manifest,images},()=>({getContext:()=>context}));return{presenter,canvas,context,calls,handlers,attributes,values,source};}
+test('all 44 resource banks and 845 independent AI-upscaled frames verify dimensions, hashes and inference coverage',async()=>{assert.deepEqual(await verifyHD(),{resources:44,frames:845,derived:16,files:861});});
+test('HD draws individual asset files at 1:1 target pixels, never the original framebuffer',()=>{const f=fixture();f.presenter.blit('chickl.raw',10.9,22.3,18);assert.equal(f.calls[0][0].src,manifest.resources['chickl.raw'].images[18].src);assert.deepEqual(f.calls[0].slice(1),[30,66]);f.presenter.present();assert.equal(f.canvas.hidden,false);assert.equal(f.canvas.width,HD_WIDTH);assert.equal(f.canvas.height,HD_HEIGHT);assert.equal(f.context.imageSmoothingEnabled,false);assert(f.calls.every(c=>c[0]!==f.source));});
+test('all stored animation frames select their own HD image including source-unused frames',()=>{const f=fixture();for(const[name,r]of Object.entries(manifest.resources))for(let i=0;i<r.frames;i++)assert.equal(f.presenter.image(name,i).src,r.images[i].src);assert.throws(()=>f.presenter.image('leaf.raw',20),/Missing HD frame/);});
+test('foreground wrap and shield bank substitution retain the first-copy-only quirk',()=>{const f=fixture();f.presenter.layer(5,600,0,2);const assets=f.calls.map(c=>c[0].src);assert(assets.includes(manifest.resources['shield.raw'].images[0].src));assert.equal(f.calls.find(c=>c[0].src.includes('shield'))[1],512*3);const count=f.calls.length;f.presenter.layer(5,1200,0,2);assert(f.calls.slice(count).every(c=>!c[0].src.includes('shield')));assert(f.calls.every(c=>c[0]!==f.source));});
+test('HD composition leaves indexed pixels, target selection and gameplay state unchanged',()=>{const assets={data,raw},a=new IndexedRenderer(assets),b=new IndexedRenderer(assets),first=new GameModel(data),second=new GameModel(data);first.reset(42);second.reset(42);const f=fixture();b.hd=f.presenter;for(const camera of[0,600,1040,1280]){first.camera=second.camera=camera;first.step(16);second.step(16);a.round(first);b.round(second);assert.deepEqual(a.pixels,b.pixels);assert.equal(first.selected,second.selected);assert.deepEqual(first.actors,second.actors);}assert(f.calls.some(c=>c[0].src?.includes('layer')));assert(f.calls.some(c=>c[0].src?.includes('bigfont')));assert(f.calls.some(c=>c[0].src?.includes('huls')));});
+test('mask reveal uses precomputed HD alpha phases and source asset crops',()=>{const f=fixture(),phases=Array(32).fill(-1),positions=Array.from({length:32},()=>[0,0]);phases[0]=14;positions[0]=[608,448];f.presenter.mask('main.raw',phases,positions);assert(f.calls.some(c=>c[0].src===manifest.derived.maskPhases[14].src));assert(f.calls.some(c=>c[0].src===manifest.resources['main.raw'].images[0].src));});
+test('results uses its independently prepared tint bitmap',()=>{const f=fixture();f.presenter.recolor('score.raw',120.5,130.9,520.1,180.8);const call=f.calls[0];assert.equal(call[0].src,manifest.derived.scoreRecolor.src);assert.deepEqual(call.slice(1),[360,390,1203,153,360,390,1203,153]);});
+test('graphics switching persists without accepting or resetting a game model',()=>{const f=fixture();f.handlers.click();assert.equal(f.presenter.mode,'original');assert.equal(f.canvas.hidden,true);assert.equal(f.values.get('moorhuhn.graphics'),'original');f.handlers.click();f.presenter.present();assert.equal(f.canvas.hidden,false);assert.equal(f.attributes['aria-pressed'],'true');assert.throws(()=>f.presenter.setMode('filter'),RangeError);});
+test('missing HD bank falls back explicitly to the original surface',()=>{const canvas={dataset:{},getContext(){throw Error('must not need HD context');},addEventListener(){}},button={addEventListener(){},setAttribute(){}};const p=new HDPresenter(canvas,null,button,null,null);p.present();assert(canvas.hidden);assert.match(button.textContent,/HD unavailable/);});

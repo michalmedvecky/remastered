@@ -1,104 +1,43 @@
-// Complete-frame 3x reconstruction; presentation only. The indexed collision
-// framebuffer, animation steps, resource bytes and game clock remain untouched.
-export const SOURCE_WIDTH=640, SOURCE_HEIGHT=480, HD_SCALE=3;
-export const HD_WIDTH=SOURCE_WIDTH*HD_SCALE, HD_HEIGHT=SOURCE_HEIGHT*HD_SCALE;
+// HD is composed from independently upscaled PNG assets. No completed-frame filter.
+export const SOURCE_WIDTH=640,SOURCE_HEIGHT=480,HD_SCALE=3;
+export const HD_WIDTH=1920,HD_HEIGHT=1440;
 
-export function cubicWeights(t){
-  return [-.5*t+t*t-.5*t*t*t,1-2.5*t*t+1.5*t*t*t,.5*t+2*t*t-1.5*t*t*t,-.5*t*t+.5*t*t*t];
-}
-
-// CPU reference and offline preview generation. Clamp the reconstruction to its
-// four nearest source colours, so sharp text/silhouettes acquire no bright halo.
-export function upscaleRgba(input,width,height,scale=HD_SCALE){
-  if(!Number.isSafeInteger(width)||!Number.isSafeInteger(height)||width<1||height<1||!Number.isSafeInteger(scale)||scale<1||scale>4||input.length!==width*height*4)throw new RangeError('Invalid upscale image');
-  const ow=width*scale,oh=height*scale,output=new Uint8ClampedArray(ow*oh*4),temp=new Float32Array(ow*height*3);
-  const clamp=(n,max)=>Math.max(0,Math.min(max,n));
-  const xs=Array.from({length:ow},(_,x)=>{const s=(x+.5)/scale-.5,b=Math.floor(s);return{b,w:cubicWeights(s-b)};});
-  for(let y=0;y<height;y++)for(let x=0;x<ow;x++){const{b,w}=xs[x],p=(y*ow+x)*3;for(let c=0;c<3;c++){let v=0;for(let i=0;i<4;i++)v+=input[(y*width+clamp(b+i-1,width-1))*4+c]*w[i];temp[p+c]=v;}}
-  for(let y=0;y<oh;y++){const s=(y+.5)/scale-.5,b=Math.floor(s),w=cubicWeights(s-b);for(let x=0;x<ow;x++){const p=(y*ow+x)*4,bx=xs[x].b;for(let c=0;c<3;c++){let v=0,lo=255,hi=0;for(let i=0;i<4;i++)v+=temp[(clamp(b+i-1,height-1)*ow+x)*3+c]*w[i];for(let j=0;j<2;j++)for(let i=0;i<2;i++){const value=input[(clamp(b+j,height-1)*width+clamp(bx+i,width-1))*4+c];lo=Math.min(lo,value);hi=Math.max(hi,value);}output[p+c]=Math.max(lo,Math.min(hi,v));}output[p+3]=255;}}
-  return output;
-}
-
-export const HD_VERTEX=`#version 300 es
-in vec2 aPosition;
-void main(){gl_Position=vec4(aPosition,0.0,1.0);}`;
-
-export const HD_FRAGMENT=`#version 300 es
-precision highp float;
-uniform sampler2D uFrame;
-out vec4 outColor;
-vec4 weights(float t){
-  float tt=t*t,ttt=tt*t;
-  return vec4(-.5*t+tt-.5*ttt,1.0-2.5*tt+1.5*ttt,.5*t+2.0*tt-1.5*ttt,-.5*tt+.5*ttt);
-}
-vec3 pixel(ivec2 p){return texelFetch(uFrame,clamp(p,ivec2(0),ivec2(639,479)),0).rgb;}
-void main(){
-  // Typed-array row zero is the TOP of our source. WebGL frag Y starts BELOW.
-  vec2 source=vec2(gl_FragCoord.x,1440.0-gl_FragCoord.y)/3.0-.5;
-  ivec2 base=ivec2(floor(source));
-  vec2 phase=fract(source);
-  vec4 wx=weights(phase.x),wy=weights(phase.y);
-  vec3 color=vec3(0.0);
-  for(int y=0;y<4;y++)for(int x=0;x<4;x++)color+=pixel(base+ivec2(x-1,y-1))*wx[x]*wy[y];
-  vec3 a=pixel(base),b=pixel(base+ivec2(1,0)),c=pixel(base+ivec2(0,1)),d=pixel(base+ivec2(1,1));
-  outColor=vec4(clamp(color,min(min(a,b),min(c,d)),max(max(a,b),max(c,d))),1.0);
-}`;
-
-function shader(gl,type,source){
-  const result=gl.createShader(type);if(!result)throw Error('Cannot allocate HD shader');
-  gl.shaderSource(result,source);gl.compileShader(result);
-  if(!gl.getShaderParameter(result,gl.COMPILE_STATUS)){const message=gl.getShaderInfoLog(result);gl.deleteShader(result);throw Error(message||'Cannot compile HD shader');}
-  return result;
+export async function loadHDAssets(progress=()=>{}){
+  const manifest=globalThis.__HD_MANIFEST__??await fetch('hd/manifest.json').then(r=>{if(!r.ok)throw Error('Missing HD manifest');return r.json();});
+  if(manifest.schema!==2||manifest.scale!==3||manifest.sourceResources!==44||manifest.sourceFrames!==845)throw Error('Invalid HD asset coverage');
+  const files=[...Object.values(manifest.resources).flatMap(r=>r.images),manifest.derived.scoreRecolor,...manifest.derived.maskPhases],images=new Map();let next=0,done=0;
+  await Promise.all(Array.from({length:6},async()=>{while(next<files.length){const file=files[next++],image=new Image();image.src='hd/'+file.src;await image.decode();if(image.naturalWidth!==file.width||image.naturalHeight!==file.height)throw Error('HD dimensions changed: '+file.src);images.set(file.src,image);progress(++done,files.length);}}));
+  return{manifest,images};
 }
 
 export class HDPresenter{
-  constructor(canvas,source,button,storage){
-    this.canvas=canvas;this.source=source;this.button=button;this.storage=storage;this.mode='hd';this.backend='original';this.lost=false;
+  constructor(canvas,source,button,storage,assets,makeCanvas=()=>document.createElement('canvas')){
+    this.canvas=canvas;this.button=button;this.storage=storage;this.assets=assets;this.mode='hd';this.backend=assets?'asset-canvas2d':'original';
     try{if(storage?.getItem('moorhuhn.graphics')==='original')this.mode='original';}catch{}
-    canvas.width=HD_WIDTH;canvas.height=HD_HEIGHT;
-    canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();this.lost=true;this.sync();});
-    canvas.addEventListener('webglcontextrestored',()=>{this.lost=false;try{this.initializeGL();}catch{this.backend='original';}this.sync();});
-    try{this.gl=canvas.getContext('webgl2',{alpha:false,antialias:false,depth:false,stencil:false,preserveDrawingBuffer:false});if(this.gl)this.initializeGL();else{this.context=canvas.getContext('2d',{alpha:false});if(this.context)this.backend='canvas2d';}}
-    catch(error){console.warn('HD GPU unavailable; keeping original renderer',error);}
-    button.addEventListener('click',()=>this.setMode(this.mode==='hd'?'original':'hd'));
-    this.sync();
+    canvas.width=HD_WIDTH;canvas.height=HD_HEIGHT;this.context=assets?canvas.getContext('2d',{alpha:false}):null;
+    if(!this.context)this.backend='original';
+    if(this.context){this.context.imageSmoothingEnabled=false;this.maskCanvas=makeCanvas();this.maskCanvas.width=this.maskCanvas.height=96;this.maskContext=this.maskCanvas.getContext('2d');}
+    button.addEventListener('click',()=>this.setMode(this.mode==='hd'?'original':'hd'));this.sync();
   }
-  initializeGL(){
-    const gl=this.gl,vs=shader(gl,gl.VERTEX_SHADER,HD_VERTEX),fs=shader(gl,gl.FRAGMENT_SHADER,HD_FRAGMENT),program=gl.createProgram();
-    if(!program)throw Error('Cannot allocate HD program');
-    gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);gl.deleteShader(vs);gl.deleteShader(fs);
-    if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program)||'Cannot link HD shader');
-    this.program=program;gl.useProgram(program);
-    const buffer=gl.createBuffer();if(!buffer)throw Error('Cannot allocate HD vertices');gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-    const position=gl.getAttribLocation(program,'aPosition');gl.enableVertexAttribArray(position);gl.vertexAttribPointer(position,2,gl.FLOAT,false,0,0);
-    this.texture=gl.createTexture();if(!this.texture)throw Error('Cannot allocate HD frame');gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,this.texture);
-    for(const parameter of[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,parameter,gl.NEAREST);
-    for(const parameter of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,parameter,gl.CLAMP_TO_EDGE);
-    gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,SOURCE_WIDTH,SOURCE_HEIGHT,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
-    gl.uniform1i(gl.getUniformLocation(program,'uFrame'),0);gl.disable(gl.DITHER);gl.viewport(0,0,HD_WIDTH,HD_HEIGHT);
-    if(gl.getError()!==gl.NO_ERROR)throw Error('HD texture initialization failed');
-    this.backend='webgl2';
-  }
-  setMode(mode){
-    if(mode!=='hd'&&mode!=='original')throw new RangeError('Unknown graphics mode');
-    this.mode=mode;try{this.storage?.setItem('moorhuhn.graphics',mode);}catch{}this.sync();
-  }
-  sync(){
-    // Reveal only AFTER a valid frame has been rendered (also on restore/toggle).
-    this.canvas.hidden=true;
-    const available=this.backend!=='original'&&!this.lost,active=this.mode==='hd'&&available;
-    this.button.textContent=active?'HD · 1920 × 1440':this.mode==='hd'?'Original · HD unavailable':'Original · 640 × 480';
-    this.button.setAttribute('aria-pressed',String(active));
-    this.button.title=available?(active?'Switch to original pixel graphics':'Switch to HD graphics'):'HD is unavailable; original graphics remain playable';
-    this.canvas.dataset.backend=this.lost?'recovering':this.backend;
-  }
-  present(rgba){
-    if(this.mode!=='hd'||this.lost||this.backend==='original')return;
-    if(this.backend==='webgl2'){
-      const gl=this.gl;gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,SOURCE_WIDTH,SOURCE_HEIGHT,gl.RGBA,gl.UNSIGNED_BYTE,rgba);gl.drawArrays(gl.TRIANGLES,0,3);
-    }else{
-      this.context.imageSmoothingEnabled=true;this.context.imageSmoothingQuality='high';this.context.drawImage(this.source,0,0,HD_WIDTH,HD_HEIGHT);
+  setMode(mode){if(!['hd','original'].includes(mode))throw new RangeError('Unknown graphics mode');this.mode=mode;try{this.storage?.setItem('moorhuhn.graphics',mode);}catch{}this.sync();}
+  sync(){this.canvas.hidden=true;const active=this.mode==='hd'&&this.backend!=='original';this.button.textContent=active?'HD assets · 1920 × 1440':this.mode==='hd'?'Original · HD unavailable':'Original · 640 × 480';this.button.setAttribute('aria-pressed',String(active));this.button.title=this.backend==='original'?'HD assets unavailable; original graphics remain playable':active?'Switch to original assets':'Switch to independently upscaled HD assets';this.canvas.dataset.backend=this.backend;}
+  present(){this.canvas.hidden=this.mode!=='hd'||this.backend==='original';}
+  clear(){if(this.context){this.context.fillStyle='#000';this.context.fillRect(0,0,HD_WIDTH,HD_HEIGHT);}}
+  image(name,frame=0){const row=this.assets?.manifest.resources[name]?.images[frame];if(!row)throw Error('Missing HD frame '+name+':'+frame);const image=this.assets.images.get(row.src);if(!image)throw Error('Undecoded HD frame '+row.src);return image;}
+  blit(name,x,y,frame=0){if(!this.context)return;this.context.drawImage(this.image(name,frame),Math.trunc(x)*3,Math.trunc(y)*3);}
+  screen(name){if(!this.context)return;this.clear();this.blit(name,0,0);}
+  background(name,sourceX){if(!this.context)return;const g=this.assets.manifest.resources[name],h=Math.min(480,g.height);this.context.drawImage(this.image(name),Math.trunc(sourceX)*3,0,1920,h*3,0,0,1920,h*3);}
+  layer(number,camera,recoil,shieldBank){
+    if(!this.context)return;const factors=[0,Math.fround(1.3),Math.fround(1.6),1.9,Math.fround(2.2),2.5],ys=[0,Math.fround(.2),Math.fround(.4),Math.fround(.6),Math.fround(.8),1],dy=Math.trunc(recoil*ys[number]+(number===5?-8:0)),sourceX=Math.trunc(camera*factors[number]),name='layer'+number+'.raw',height=this.assets.manifest.resources[name].height;
+    let start=sourceX;const end=sourceX+640;
+    while(start<end){let limit=Math.min(end,(Math.floor(start/1920)+1)*1920),asset=name,sx=start%1920;
+      // Substitute before compositing: transparent shield pixels must expose
+      // deeper layers, not a copy of the original foreground underneath.
+      if(number===5&&start<1536)limit=Math.min(limit,1536);
+      else if(number===5&&start<1792){limit=Math.min(limit,1792);asset='shield.raw';sx=shieldBank*256+start-1536;}
+      const width=limit-start;this.context.drawImage(this.image(asset),sx*3,0,width*3,height*3,(start-sourceX)*3,dy*3,width*3,height*3);start=limit;
     }
-    this.canvas.hidden=false;
   }
+  recolor(source,x0,y0,x1,y1){if(!this.context)return;const l=Math.max(0,Math.trunc(x0)),t=Math.max(0,Math.trunc(y0)),r=Math.min(640,Math.ceil(x1)),b=Math.min(480,Math.ceil(y1));if(r<=l||b<=t)return;const image=this.assets.images.get(this.assets.manifest.derived.scoreRecolor.src);this.context.drawImage(image,l*3,t*3,(r-l)*3,(b-t)*3,l*3,t*3,(r-l)*3,(b-t)*3);}
+  mask(source,phases,positions){if(!this.context)return;const c=this.maskContext;for(let i=0;i<32;i++){const phase=phases[i];if(phase<0)continue;const[x,y]=positions[i];c.clearRect(0,0,96,96);c.globalCompositeOperation='source-over';if(source)c.drawImage(this.image(source),x*3,y*3,96,96,0,0,96,96);else{c.fillStyle='#000';c.fillRect(0,0,96,96);}c.globalCompositeOperation='destination-in';c.drawImage(this.assets.images.get(this.assets.manifest.derived.maskPhases[phase].src),0,0);c.globalCompositeOperation='source-over';this.context.drawImage(this.maskCanvas,x*3,y*3);}}
 }
