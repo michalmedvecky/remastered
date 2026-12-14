@@ -1,0 +1,261 @@
+{
+  "model": "Real-ESRGAN realesr-general-x4v3",
+  "modelSHA256": "8dc7edb9ac80ccdc30c3a5dca6616509367f05fbc184ad95b731f05bece96292",
+  "device": "mps",
+  "torch": "2.15.0",
+  "half": true,
+  "scale": 4,
+  "tile": 256,
+  "overlap": 40,
+  "networkUploads": false,
+  "atlases": [
+    {
+      "atlas": "atlas-01.png",
+      "inputSHA256": "72acbe69cb33d8788ddda62cbdb320e2b19a92c920c481aa16491b6f0c2c3d6b",
+      "outputSHA256": "7f35a6b5de4ababae96631e5f5bf61f7e5c6166433f71aa863b158954113e73b",
+      "width": 4096,
+      "height": 4096,
+      "seconds": 1.55
+    },
+    {
+      "atlas": "atlas-02.png",
+      "inputSHA256": "a4d7bd9f5729446d16105153cb5b5d01f17b7c75e7618189251748dfdf7515f8",
+      "outputSHA256": "89d6219d5da26fbd37871bf50445a236e99d3b6e7cf075d64684d8703b709c40",
+      "width": 4096,
+      "height": 4096,
+      "seconds": 1.26
+    },
+    {
+      "atlas": "atlas-03.png",
+      "inputSHA256": "1c4e2d12782879ef489620d27c98503391f2f2333e059b08e2a1cda7afd35e81",
+      "outputSHA256": "c3fa0ce494d4bccdb2f07048e911b80a0d7811dd3dc0112e0d59e9528c9b2fad",
+      "width": 4096,
+      "height": 4096,
+      "seconds": 1.2
+    },
+    {
+      "atlas": "atlas-04.png",
+      "inputSHA256": "e2ae35cda9a1d5dc834e237466f01df5866cf557bda274549ae2d9a2091b6ddc",
+      "outputSHA256": "712a73e8c988f5a974b4a418b6166847c880dcf772d59b7b7264e0317b0aadd2",
+      "width": 4096,
+      "height": 4096,
+      "seconds": 1.23
+    },
+    {
+      "atlas": "atlas-05.png",
+      "inputSHA256": "3123885921b2ee5c93b73c7063c66b0c415b857640f8a79daff3601422d8f205",
+      "outputSHA256": "03a24b91d288b108364a4cc4ea0d9d19e99254d27bb877d2eedaad80c7710c83",
+      "width": 4096,
+      "height": 4096,
+      "seconds": 1.35
+    },
+    {
+      "atlas": "atlas-06.png",
+      "inputSHA256": "3528974990815b8f41cf945a5ac8ce338779532e8fb1caca86004f0baa848412",
+      "outputSHA256": "164be25368eba13dfae7eb3905b599f10b0e8fce44f15f76ef841265ba9d2f85",
+      "width": 4096,
+      "height": 4096,
+      "seconds": 1.02
+    },
+    {
+      "atlas": "atlas-07.png",
+      "inputSHA256": "f508d23cda98231508954e9bf0a0544470cca472e01cc53b578066fdcd09114a",
+      "outputSHA256": "37a40a0ff03d7dc3d0dc52f69fabed070d246c57b6a755dadabc8a4e52980c4c",
+      "width": 4096,
+      "height": 4096,
+      "seconds": 1.36
+    },
+    {
+      "atlas": "atlas-08.png",
+      "inputSHA256": "388dfaae34d562a936c11da821d4bc8c6722bcb90557c337b09929236d8bb968",
+      "outputSHA256": "aed50efbbc51aba4e338bc9c554b6999f4a6fd1f3ec1d04c7c57dc891fbb5f74",
+      "width": 4096,
+      "height": 4096,
+      "seconds": 1.36
+    },
+    {
+      "atlas": "atlas-09.png",
+      "inputSHA256": "8800ceade16fabdbe773a7bcdd15a85098b91b0314a91e9afb96dc44ff9acf68",
+      "outputSHA256": "19526f7c7d8aa2a7cb3ab49ae97b8757eca6bb639fb1709abb3ed74834f2680a",
+      "width": 4096,
+      "height": 4096,
+      "seconds": 1.42
+    },
+    {
+      "atlas": "atlas-10.png",
+      "inputSHA256": "8e7342e45c3904f7b9f807c981fbf69f3e55003405ad8fa760386d69c14d7c1b",
+      "outputSHA256": "48ea22daf42aaafd424d7ef568a512b8092f49a26210b49b16b0eccc7be800c2",
+      "width": 4096,
+      "height": 4096,
+      "seconds": 1.72
+    },
+    {
+      "atlas": "atlas-11.png",
+      "inputSHA256": "4ccfd9afadfddf3a48cf8aad6d64c7a664d1b8f0f3de68c9d984c5b9cefa322c",
+      "outputSHA256": "d34ece5bcdcaedb8829172d2dd7e1a9fa20eaebcc04bb62e93f85ef208de3281",
+      "width": 4096,
+      "height": 4096,
+      "seconds": 1.79
+    },
+    {
+      "atlas": "atlas-12.png",
+      "inputSHA256": "b63a8304040d9d63aeb2aae5d87132bbb67a36185fa24d7eab403a10377d3ada",
+      "outputSHA256": "7eabd452c91afdc56a4a6c7ee016d4a8afc4e65dd41d094727789cb33e456336",
+      "width": 4096,
+      "height": 4096,
+      "seconds": 1.55
+    },
+    {
+      "atlas": "atlas-13.png",
+      "inputSHA256": "efa959c6be8e6544fbc58335bcb925237bc7d6978dac72b75c155031722b9940",
+      "outputSHA256": "31c6c1b599068da3fee44ded01f13385a75a92c5bef164d7a36e28479024f7b3",
+      "width": 4096,
+      "height": 4096,
+      "seconds": 1.54
+    },
+    {
+      "atlas": "atlas-14.png",
+      "inputSHA256": "5e7d76d30033790b162b0ba3126a403aae665d8c3691fcd1f1a5a8b1651dd578",
+      "outputSHA256": "b916c25998b5ebb611b39dcb698b8a6a442a8ef7e23dfdf3a3b15695781dff2c",
+      "width": 4096,
+      "height": 4096,
+      "seconds": 1.57
+    },
+    {
+      "atlas": "atlas-15.png",
+      "inputSHA256": "27516b722ffb12e144da62e1612dfa98b7f13bc9a8bff7386622e7055d6187eb",
+      "outputSHA256": "15bc56d661766e5b9195bc468e8db25b7eb877096fd02018dec37f3298af55e1",
+      "width": 4096,
+      "height": 4096,
+      "seconds": 1.66
+    },
+    {
+      "atlas": "atlas-16.png",
+      "inputSHA256": "14b310e6728755607f4a2a2464f291c60054d10e4757d476dcaa9ec6254e578a",
+      "outputSHA256": "bf9a8c93ef666bef4a8415f762bdf3ff397dcbd815d91585647e7aab9e4bbfe8",
+      "width": 4096,
+      "height": 4096,
+      "seconds": 1.57
+    },
+    {
+      "atlas": "atlas-17.png",
+      "inputSHA256": "c4d1be86041948e517dfb111ed478bb100c5138535f78696e4e53c4d3a3cb905",
+      "outputSHA256": "23e0da9781705a4212eb2d122f7656186f1cde352241db46de880324f96f7a39",
+      "width": 4096,
+      "height": 4096,
+      "seconds": 1.72
+    },
+    {
+      "atlas": "atlas-18.png",
+      "inputSHA256": "46903a1d9c4272280773a2d594aad4f2ab1eb596621dee64d5c27ca69c1b0419",
+      "outputSHA256": "8e6930cb0be4f8d4427d42e4e05f6363d77893386e029cadcb43e911b6b27b63",
+      "width": 4096,
+      "height": 4096,
+      "seconds": 1.45
+    },
+    {
+      "atlas": "atlas-19.png",
+      "inputSHA256": "538a44c7bb1024311ecf4045177492ce410becb089c5fcda9596dc86955476a6",
+      "outputSHA256": "2fd3d7df67d68cf077d6d302076130654e6975a91127eeddad23a9aaa13af883",
+      "width": 4096,
+      "height": 4096,
+      "seconds": 1.54
+    },
+    {
+      "atlas": "atlas-20.png",
+      "inputSHA256": "4269559183219a01890a1d4456cac51c6418058cf470a37fab9781929428155c",
+      "outputSHA256": "126830106b340a565220fe6c99bd8bc05c38011eb97d257d1057b86159871fbe",
+      "width": 4096,
+      "height": 4096,
+      "seconds": 1.52
+    },
+    {
+      "atlas": "atlas-21.png",
+      "inputSHA256": "6135f269e84f2369b9b11119a77a65228f04b36ac6ed0aa7304eea6334f4ad07",
+      "outputSHA256": "eb57973f31d209e62f0aaeff6fbd524df90fd58fda027496118ba93573ed013b",
+      "width": 4096,
+      "height": 4096,
+      "seconds": 1.71
+    },
+    {
+      "atlas": "atlas-22.png",
+      "inputSHA256": "45581c439a957a7a130e70e95d982883c1985d87ec29d72c8456d68117e36c64",
+      "outputSHA256": "13569f1d1fae97678ba60d3f1f97cd62f142b8f25f91a81ed7f84a5fdafbcb04",
+      "width": 4096,
+      "height": 4096,
+      "seconds": 1.89
+    },
+    {
+      "atlas": "atlas-23.png",
+      "inputSHA256": "1d04fe33b1ebe6587b0b909d66e562365fcc7b3ba217b7ee658d7a45b29fdc36",
+      "outputSHA256": "95786fe8f0c551ebd36e89e94a4ac0cf4f5d008c1cd464094bf94d9c70c0713e",
+      "width": 4096,
+      "height": 4096,
+      "seconds": 1.73
+    },
+    {
+      "atlas": "atlas-24.png",
+      "inputSHA256": "f887f4a5de5e84dc8e9f659f9dd58ec08863408c8de68fa6516f9205f3076d7c",
+      "outputSHA256": "159182e336868ea6dbfe49e6f432cc0aa398fd62082bbfb32caabc6d49f04481",
+      "width": 4096,
+      "height": 4096,
+      "seconds": 1.63
+    },
+    {
+      "atlas": "atlas-25.png",
+      "inputSHA256": "f53846347a8cf68f27dc1b23b3676c4983f1bf797f18c556a982a03745dc0009",
+      "outputSHA256": "9d182f953cedfb216b1cb5790213a6b078a93c9ae4d0a6873a2d230afbe87ace",
+      "width": 4096,
+      "height": 4096,
+      "seconds": 1.75
+    },
+    {
+      "atlas": "atlas-26.png",
+      "inputSHA256": "90fed48661fc4af79b626c2c1eee981afd7320defcd168355c0efa8d5c2dc55c",
+      "outputSHA256": "d3c9f8aabc76869a8a115b3271b9b849fed97c8ef40b98fc76cd5fd1148b174d",
+      "width": 4096,
+      "height": 4096,
+      "seconds": 1.5
+    },
+    {
+      "atlas": "atlas-27.png",
+      "inputSHA256": "553de060db4ff8c9722be042d709352a30a5408864ec5ead05194296d0999236",
+      "outputSHA256": "a9e842fa032472b29fd9e8b8fa142fc8d15539fd7a11122137af396e70d80253",
+      "width": 4096,
+      "height": 4096,
+      "seconds": 1.57
+    },
+    {
+      "atlas": "atlas-28.png",
+      "inputSHA256": "a67ecc89eff6256e7ea06f0dcd87bcd1ce2e79556fcb6601a81a11ee35142144",
+      "outputSHA256": "c85fad33c41937a3bfcc5c8d2081aef34fdb19c721a9ebbe1ad6113298b428dc",
+      "width": 4096,
+      "height": 4096,
+      "seconds": 1.56
+    },
+    {
+      "atlas": "atlas-29.png",
+      "inputSHA256": "d4e09820dd3e767b833a44ec4c91107949a930e27fa12acc21c13797ab92e305",
+      "outputSHA256": "f8690f555d9cca2f55421fe2af8e413d89206cb784e40a4e847984f6414c0345",
+      "width": 4096,
+      "height": 4096,
+      "seconds": 1.04
+    },
+    {
+      "atlas": "atlas-30.png",
+      "inputSHA256": "19af6801ce4fb81004417173403fba2700c67c02aac19b7a3876f075bdfaff6e",
+      "outputSHA256": "71f3da225236d15feab299eff34a4a99fd884811dfab95f00b892b7cb8286bd3",
+      "width": 4096,
+      "height": 4096,
+      "seconds": 1.07
+    },
+    {
+      "atlas": "atlas-31.png",
+      "inputSHA256": "a3acee77059e3c784c727f5bbee93338ed98fdc5e05ba57fcf31220a3511894d",
+      "outputSHA256": "6715d801561f4467d4556015d7a53caa5a53f29877e345884306325a62783155",
+      "width": 4096,
+      "height": 4096,
+      "seconds": 0.97
+    }
+  ]
+}

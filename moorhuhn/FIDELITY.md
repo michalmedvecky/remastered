@@ -36,3 +36,7 @@ This is a new JavaScript implementation using decoded source assets and static o
 | `assets/game-data.json` | immutable resource descriptors, static source tables and decoded resource manifests |
 
 The original analysis documented one decompiler failure and residual indirect/generated-code uncertainties. This reconstruction preserves recoverable gameplay; it does not claim complete original source recovery or frame-identical emulator validation.
+
+## HD presentation
+
+All 44 graphics banks and 845 source frames have independently upscaled 3× bitmap files. The HD compositor draws these images directly at 1920 × 1440; it does not filter the completed indexed framebuffer. Original pixel data still determine hits, model state and animation indices, and Original mode remains available. See [HD-GRAPHICS.md](HD-GRAPHICS.md) for generation evidence, alpha treatment, complete inventory and browser memory requirements.
