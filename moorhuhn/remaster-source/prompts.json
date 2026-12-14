@@ -1,0 +1,92 @@
+{
+  "method": "built-in-image-generation",
+  "originalGameImagesSent": false,
+  "referenceArt": "User-approved newly authored landscape and hen prototype",
+  "assets": [
+    {
+      "name": "sky",
+      "transparent": false,
+      "prompt": "Use the provided NEWLY GENERATED approved landscape only as art-direction reference. Newly author the requested modular asset for a faithful Moorhuhn remaster: warm autumn countryside, premium clean modern prerendered adventure-game diorama, natural golden sidelight, grounded earth colours, tactile detailed materials and clear game-readable silhouettes. No original-game bitmap is provided. No UI, no lettering, no logo, no decorative border. An opaque WIDE HORIZONTALLY CONTINUOUS panoramic background, aspect 4:1. Beautiful luminous blue sky and broken cream clouds occupy the upper70%; layered distant cool blue-grey Central European mountain ridges occupy the lower30%. No trees, fields, buildings, windmills or characters. Match reference sky lighting and atmospheric depth, crisp natural cloud forms. This is the backmost layer of a scrolling game."
+    },
+    {
+      "name": "meadow",
+      "transparent": false,
+      "prompt": "Use the provided NEWLY GENERATED approved landscape only as art-direction reference. Newly author the requested modular asset for a faithful Moorhuhn remaster: warm autumn countryside, premium clean modern prerendered adventure-game diorama, natural golden sidelight, grounded earth colours, tactile detailed materials and clear game-readable silhouettes. No original-game bitmap is provided. No UI, no lettering, no logo, no decorative border. An opaque HORIZONTALLY SEAMLESS wide3:1 texture panorama of undulating green and warm ochre meadow hills in late summer/autumn. Every part of the image is grass/earth/meadow, with enough top-down visibility for a side-view countryside game backdrop. No sky, trees, fences, buildings, mountains, birds or props. The top edge shows far soft grass; foreground becomes tactile individual grass tufts. Gently rolling shapes with a readable broad central valley. Seamless horizontal edges."
+    },
+    {
+      "name": "forest",
+      "transparent": true,
+      "prompt": "Use the provided NEWLY GENERATED approved landscape only as art-direction reference. Newly author the requested modular asset for a faithful Moorhuhn remaster: warm autumn countryside, premium clean modern prerendered adventure-game diorama, natural golden sidelight, grounded earth colours, tactile detailed materials and clear game-readable silhouettes. No original-game bitmap is provided. No UI, no lettering, no logo, no decorative border. A wide3:1 isolated continuous band of autumn deciduous woodland, full trees on a low grass ridge, TRANSPARENT above and below, no sky or background. Varied oak, birch and beech trees with amber/rust/olive foliage. Left/right edges have smaller trees and can tile into each other naturally. Overall canopy silhouette has varied height but no giant dominant tree. Warm sun catches individual leaves. Leave at least5% clear transparent margin. The forest will sit in the midground of the reference scene."
+    },
+    {
+      "name": "wheat",
+      "transparent": true,
+      "prompt": "Use the provided NEWLY GENERATED approved landscape only as art-direction reference. Newly author the requested modular asset for a faithful Moorhuhn remaster: warm autumn countryside, premium clean modern prerendered adventure-game diorama, natural golden sidelight, grounded earth colours, tactile detailed materials and clear game-readable silhouettes. No original-game bitmap is provided. No UI, no lettering, no logo, no decorative border. A wide3:1 horizontally seamless isolated foreground fringe of ripe golden wheat. The stalks and heavy seed heads arc naturally in varied directions, rich detailed individual bristles and leaves, matching reference close foreground. Dense golden stems below, irregular transparent upper edge with a few taller seed heads. Entire background genuinely transparent; no soil, sky, field behind, shadows or other props. No vignette. This fringe will be composited across the bottom of a game screen."
+    },
+    {
+      "name": "oak",
+      "transparent": true,
+      "prompt": "Use the provided NEWLY GENERATED approved landscape only as art-direction reference. Newly author the requested modular asset for a faithful Moorhuhn remaster: warm autumn countryside, premium clean modern prerendered adventure-game diorama, natural golden sidelight, grounded earth colours, tactile detailed materials and clear game-readable silhouettes. No original-game bitmap is provided. No UI, no lettering, no logo, no decorative border. One isolated majestic gnarled old oak tree as a foreground game prop, portrait2:3 canvas. A very thick deeply ridged trunk, broad exposed roots, and sweeping irregular branches with dense amber autumn oak leaves mainly across the upper20%. The trunk runs vertically from near the top to the bottom, tapering from broad roots; trunk occupies central35% of width. Matching the oak at the left of the reference landscape. Entire tree inside canvas, genuine transparent background, no ground or scenery, no mushroom or extra prop. Strong tactile bark and warm side light."
+    },
+    {
+      "name": "mill-body",
+      "transparent": true,
+      "prompt": "Use the provided NEWLY GENERATED approved landscape only as art-direction reference. Newly author the requested modular asset for a faithful Moorhuhn remaster: warm autumn countryside, premium clean modern prerendered adventure-game diorama, natural golden sidelight, grounded earth colours, tactile detailed materials and clear game-readable silhouettes. No original-game bitmap is provided. No UI, no lettering, no logo, no decorative border. One isolated rustic timber windmill BUILDING ONLY, no rotor, no blades, no moving sails. Three-quarter front view, weathered timber cladding, little stone foundation and pitched shingle roof, warm creamy natural light, matching the reference's mill. The rotor axle is a clearly visible small round wooden hub at about50% width and40% height. Leave empty transparent air around its roof for separate rotating sails. Entire building fully contained with margin, genuine transparent background, no ground patch, no sky or scenery. Aspect square."
+    },
+    {
+      "name": "mill-blade",
+      "transparent": true,
+      "prompt": "Use the provided NEWLY GENERATED approved landscape only as art-direction reference. Newly author the requested modular asset for a faithful Moorhuhn remaster: warm autumn countryside, premium clean modern prerendered adventure-game diorama, natural golden sidelight, grounded earth colours, tactile detailed materials and clear game-readable silhouettes. No original-game bitmap is provided. No UI, no lettering, no logo, no decorative border. ONE SINGLE long windmill sail/blade, isolated, vertical portrait1:3. A narrow tapering weathered oak lattice beam with stretched pale ivory canvas panels and realistic timber bracing, bottom end a short bare mounting shaft; top outer tip gently wider, pointing straight UP. This is only ONE blade, not a complete four-blade rotor and not a windmill. Seen face-on, no perspective twist, warm reference side light. Entire prop contained with transparent margin on all sides, genuinely transparent background. No text."
+    },
+    {
+      "name": "wood-sign",
+      "transparent": true,
+      "prompt": "Use the provided NEWLY GENERATED approved landscape only as art-direction reference. Newly author the requested modular asset for a faithful Moorhuhn remaster: warm autumn countryside, premium clean modern prerendered adventure-game diorama, natural golden sidelight, grounded earth colours, tactile detailed materials and clear game-readable silhouettes. No original-game bitmap is provided. No UI, no lettering, no logo, no decorative border. One isolated rectangular blank rustic wooden direction-sign plank, width3:1. Uneven hand-carved ends, warm weathered honey-brown wood grain, bevelled splinters, two small dark iron bolts. Flat readable front face occupies80% of silhouette; no writing or symbol. Genuine transparent background, no pole, no scenery, no shadows outside the prop. Three-quarter depth only subtly on edges, front face almost straight-on. Matching the reference windmill's timber material."
+    },
+    {
+      "name": "pumpkin-scarecrow",
+      "transparent": true,
+      "prompt": "Newly author a modular game asset for the user-approved Moorhuhn remaster. Reference1 is the NEW approved autumn countryside art direction: warm natural sidelight, grounded earth colours, tactile clean modern prerendered 3D adventure-game diorama, eccentric late1990s arcade humour. No original-game bitmap is provided. Genuine transparent background, no scenery, no ground shadow, no text, no watermark, no frame. One isolated small comical scarecrow: a round orange jack-o-lantern pumpkin head with triangular eyes and a friendly toothy grin, rotund stuffed off-white patched linen torso, little straw limbs, stick arms held out horizontally and a single rough wooden support stake continuing below. NO HAT (a separate black top-hat will be added in-game). Front view, entire body and stake visible, squarecanvas with generous margin. Charming rather than frightening, detailed pumpkin ribs/straw/linen weave."
+    },
+    {
+      "name": "top-hat",
+      "transparent": true,
+      "prompt": "Newly author a modular game asset for the user-approved Moorhuhn remaster. Reference1 is the NEW approved autumn countryside art direction: warm natural sidelight, grounded earth colours, tactile clean modern prerendered 3D adventure-game diorama, eccentric late1990s arcade humour. No original-game bitmap is provided. Genuine transparent background, no scenery, no ground shadow, no text, no watermark, no frame. One isolated old-fashioned black silk TOP HAT with a flat oval brim and tall cylindrical crown, tilted slightly in three-quarter view. Subtle dusty green/charcoal highlights, russet ribbon, soft wear. Only the hat, fully contained with15% margin, square canvas. A separate prop for a pumpkin scarecrow, matching warm reference light."
+    },
+    {
+      "name": "balloon",
+      "transparent": true,
+      "prompt": "Newly author a modular game asset for the user-approved Moorhuhn remaster. Reference1 is the NEW approved autumn countryside art direction: warm natural sidelight, grounded earth colours, tactile clean modern prerendered 3D adventure-game diorama, eccentric late1990s arcade humour. No original-game bitmap is provided. Genuine transparent background, no scenery, no ground shadow, no text, no watermark, no frame. One isolated red-and-russet HOT AIR BALLOON with alternating warm scarlet and ochre fabric gores, small wicker basket, ropes and a little visible burner frame. No people, logo, writing or advertising. A pleasing upright teardrop silhouette, entire balloon and basket inside a portrait3:4 canvas with10% transparent margin, subtle three-quarter view, nostalgic late1990s adventure-game prop redesigned with beautiful fabric and wicker detail."
+    },
+    {
+      "name": "leaf",
+      "transparent": true,
+      "prompt": "Newly author a modular game asset for the user-approved Moorhuhn remaster. Reference1 is the NEW approved autumn countryside art direction: warm natural sidelight, grounded earth colours, tactile clean modern prerendered 3D adventure-game diorama, eccentric late1990s arcade humour. No original-game bitmap is provided. Genuine transparent background, no scenery, no ground shadow, no text, no watermark, no frame. One isolated large golden-orange autumn MAPLE LEAF with five irregular lobes, tiny torn edge details, reddish slender stem and delicate raised veins. Slightly curled in three-quarter view, its whole silhouette contained with15% margin in a square canvas. Warm reference sunshine, subtle shaded back faces, clean legible game prop, no branches or additional leaves."
+    },
+    {
+      "name": "plane",
+      "transparent": true,
+      "prompt": "Newly author a modular game asset for the user-approved Moorhuhn remaster. Reference1 is the NEW approved autumn countryside art direction: warm natural sidelight, grounded earth colours, tactile clean modern prerendered 3D adventure-game diorama, eccentric late1990s arcade humour. No original-game bitmap is provided. Genuine transparent background, no scenery, no ground shadow, no text, no watermark, no frame. One isolated small vintage olive-green single-engine propeller monoplane, flying toward LEFT in a clear three-quarter side view. Short stubby wings, little dark rubber landing wheels, cream cockpit windshield, brass propeller hub and a two-bladed wooden propeller at the left nose. No pilot, insignia, logo, writing, banner, shadow or landscape. Entire plane fully inside a square canvas with15% transparent margin. Charming believable rustic toy-like proportions but tactile weathered metal, natural reference lighting."
+    },
+    {
+      "name": "cartridge",
+      "transparent": true,
+      "prompt": "Newly author a modular game asset for the user-approved Moorhuhn remaster. Reference1 is the NEW approved autumn countryside art direction: warm natural sidelight, grounded earth colours, tactile clean modern prerendered 3D adventure-game diorama, eccentric late1990s arcade humour. No original-game bitmap is provided. Genuine transparent background, no scenery, no ground shadow, no text, no watermark, no frame. One isolated upright RED SHOTGUN CARTRIDGE, brass base at the bottom, red ribbed plastic hull, crimped star closure at the top. Three-quarter product-like view, warm reference light, grounded subtle scuffs. No lettering or branding, no gun, no second shell. Entire tall prop in a square canvas with ample transparent margin. High readable silhouette and restrained realistic material highlights for an arcade HUD."
+    },
+    {
+      "name": "hen-fall",
+      "transparent": true,
+      "prompt": "Newly author a modular game asset for the user-approved Moorhuhn remaster. Reference1 is the NEW approved autumn countryside art direction: warm natural sidelight, grounded earth colours, tactile clean modern prerendered 3D adventure-game diorama, eccentric late1990s arcade humour. No original-game bitmap is provided. Genuine transparent background, no scenery, no ground shadow, no text, no watermark, no frame. Reference2 is the APPROVED new hen: match its identity EXACTLY, brown feathers, giant white crossed eyes, long yellow-orange beak, red comb/wattles, little feet. Create ONE production sprite sheet, EXACTLY4columns by2rows, EIGHT consecutive comic falling/tumbling poses, equal square cells, same character scale/body centre and fixed camera. Complete eight-phase nonlooping falling reaction: 1 startled wings splayed,2 tipping backward,3 rolling sideways,4 partly upside down,5 upside down with tucked wings,6 sideways downward,7 dazed lower-facing pose,8 limp dazed pose. Big harmless cartoon X pupils and at most two tiny golden dizzy stars, no blood or wounds. Every pose fully contained with at least10% transparent margins, no captions or grid. Crisp modern 3D render with the approved feather materials; this is a game sprite sheet to cut into frames, not a collage of different characters."
+    },
+    {
+      "name": "hen-portraits",
+      "transparent": true,
+      "prompt": "Newly author a modular game asset for the user-approved Moorhuhn remaster. Reference1 is the NEW approved autumn countryside art direction: warm natural sidelight, grounded earth colours, tactile clean modern prerendered 3D adventure-game diorama, eccentric late1990s arcade humour. No original-game bitmap is provided. Genuine transparent background, no scenery, no ground shadow, no text, no watermark, no frame. Reference2 is the APPROVED hen; match identity/materials exactly. Create ONE production sprite sheet EXACTLY4columns by2rows, EIGHT front-facing upper-body/comical portrait poses on equal square cells, aligned head/shoulder position and identical scale, fixed camera. 1 front neutral curious;2 eyes looking left;3 eyes looking right;4 blink;5 surprised with open beak and raised little wings;6 amused cheeky grin;7 harmless dazed X pupils with drooping wings;8 happily launching upward with wings raised. Include whole head, chest, wings and tiny feet, keep all parts within10% transparent cell margins. Oversized bright eyes, red comb/wattles, long yellow beak, warm brown feathers like reference; no accessories. No text, captions or grid. Real distinct facial poses for popup/title/results animation, not an upscale or the same still repeated."
+    },
+    {
+      "name": "plane-banner",
+      "transparent": true,
+      "prompt": "Newly author a modular game asset for the user-approved Moorhuhn remaster. Reference1 is the NEW approved autumn countryside art direction: warm natural sidelight, grounded earth colours, tactile clean modern prerendered 3D adventure-game diorama, eccentric late1990s arcade humour. No original-game bitmap is provided. Genuine transparent background, no scenery, no ground shadow, no text, no watermark, no frame. One isolated long narrow RED CLOTH ADVERTISING BANNER, flowing horizontally, aspect3:1. Front face mostly flat/readable with restrained little ripples and slightly fluttering trailing right end. Tiny two-rope tow attachment to the LEFT edge. Blank surface with an elegant narrow ochre-gold fabric edge, absolutely NO letters, logo or symbols. Genuine transparent background. It will be towed behind the small vintage plane toward the left; keep the banner fully contained and readable."
+    }
+  ]
+}
