@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshotSHA256": "43df02c61e1bd215e7a8bd77c13b723c2e82586288882dff8b62608aafb4a150",
+  "snapshotSHA256": "e3474ce88ea25dcf29b114c50d7cef6a28818fb3b0f0f3c51e487c46a3beca34",
   "sites": {
     "dune2": {
       "schemaVersion": 1,
@@ -4482,21 +4482,21 @@
     },
     "moorhuhn": {
       "schemaVersion": 1,
-      "snapshotSHA256": "36a44c180e7bc6d07b5204efb2c551bfebb4dbb6ee4f32a3f7425098c38b7963",
+      "snapshotSHA256": "df8f7fd7898fc95accde5b86fd4762ebe5e295b96b2ced5eeb311a1c3be38e45",
       "excluded": [
         "build.json (injected per build)",
         "private/redundant source files"
       ],
       "files": {
         "index.html": {
-          "sha256": "97b06c42c29bd0d679e5874f109db3a71956e766a2f5ac1cd2ff5f242d7eb77f",
-          "size": 21315449
+          "sha256": "43e4c9274f93caf4695ae01d1822fa22006f17400d989aac3aff5fcfb1fcc319",
+          "size": 21323413
         }
       }
     },
     "portal": {
       "schemaVersion": 1,
-      "snapshotSHA256": "98563124aff9f04c37b84b3fc4cd3ddf36bd99e17d32bbd848ef2bea2ff1b863",
+      "snapshotSHA256": "19a68c47df510a50c280445e7194a1b1e069405a9f31539dfdf6df5b959d7133",
       "excluded": [
         "build.json (injected per build)",
         "private/redundant source files"
@@ -4515,8 +4515,8 @@
           "size": 1919556
         },
         "assets/moorhuhn.png": {
-          "sha256": "4d186ddbae8995b568ff5ccb6d30a278ea0d37d4ea0a78f84328c70c53b86dad",
-          "size": 140840
+          "sha256": "cf58fcd83856d3e9521e08079da1064e8cc55879b50e74ad0f55dde4191ec34a",
+          "size": 2989704
         },
         "assets/pre2.png": {
           "sha256": "a80f57d8f9e48b73be1d55dcd218fd42750bb07a5149edeb902db8b42227a179",
@@ -4535,8 +4535,8 @@
           "size": 209
         },
         "index.html": {
-          "sha256": "ea15eb39afa196c27fada637e2081982becfc0d2ba0de8947f842cd3afd1700a",
-          "size": 6969
+          "sha256": "318ebae470e6f79a22050f4082f527e697d66b7e66ac12b84f4805e0be6ea536",
+          "size": 6975
         },
         "style.css": {
           "sha256": "e6c46b1cc4408dc63523773fdf829eadac82ad739bc7b51969dae8e9ea3e5b54",

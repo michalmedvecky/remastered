@@ -36,3 +36,7 @@ This is a new JavaScript implementation using decoded source assets and static o
 | `assets/game-data.json` | immutable resource descriptors, static source tables and decoded resource manifests |
 
 The original analysis documented one decompiler failure and residual indirect/generated-code uncertainties. This reconstruction preserves recoverable gameplay; it does not claim complete original source recovery or frame-identical emulator validation.
+
+## HD presentation
+
+The optional full-frame HD presentation reconstructs 640 × 480 into 1920 × 1440 after indexed compositing and hit selection. It changes no model state or resource bytes. Original mode remains available. See [HD-GRAPHICS.md](HD-GRAPHICS.md) for exact filter, complete-scene coverage and compatibility/context-loss behavior. This is an upscale of existing artwork; new high-resolution painted detail is not claimed.

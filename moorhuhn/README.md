@@ -1,5 +1,7 @@
 # Moorhuhn
 
+HD graphics default to 1920 × 1440, with an instant HD / Original switch. The complete composited image is upscaled, including menus, transitions, HUD and every animation; gameplay continues using the original pixel logic. See [HD-GRAPHICS.md](HD-GRAPHICS.md) for the bicubic filter, coverage and browser fallback.
+
 Playable reconstruction of the supplied 1998 Windows PE32 game, using 61 decoded original resources and statically recovered mechanics. No original executable or emulator is run. Original EXE/DAT files and private analysis are not included.
 
 The collection serves the game at `/moorhuhn/` in its existing image; it uses the same CI commit and a distinct `MOORHUHN_SNAPSHOT`. No separate cluster workload or GitHub image publisher is needed. The standalone source `index.html` embeds all assets; `dist/index.html` adds the collection's source/commit links. Local commit metadata remains explicitly unassigned; CI injects the actual commit through `/moorhuhn/build.json`.

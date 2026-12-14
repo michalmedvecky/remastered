@@ -1,7 +1,10 @@
 import {GameModel,T,F,LegacyRandom} from './model.mjs';
 import {loadAssets,IndexedRenderer,SoundBank} from './renderer.mjs';
+import {HDPresenter} from './hd.mjs';
 import {MaskTransition,TitleScene,ResultsScene} from './scenes.mjs';
 const canvas=document.querySelector('#game'),context=canvas.getContext('2d',{alpha:false}),loading=document.querySelector('#loading'),status=document.querySelector('#status'),playButton=document.querySelector('#play'),soundButton=document.querySelector('#sound');
+let graphicsStorage;try{graphicsStorage=localStorage;}catch{}
+const display=new HDPresenter(document.querySelector('#hd'),canvas,document.querySelector('#graphics'),graphicsStorage);
 let titleRandom;
 let mode='loading',renderer,sound,model,scene,transition,nextMode,assets,pressed={},actions=0,last=0,focused=true,autoStart=false,pointerInside=false;
 const held=new Set();
@@ -35,8 +38,8 @@ function frame(now){requestAnimationFrame(frame);if(!renderer||mode==='loading')
   else if(mode==='title'){if(autoStart&&scene.state==='idle'){keys.space=true;autoStart=false;}scene.step(dt,keys);if(scene.done){beginTransition(null,'tabel1',scene.quit?'quit':'round');}}
   else if(mode==='round'){model.step(dt,actions,keys);sound.events(model.events);renderer.round(model);status.textContent=Math.max(0,Math.ceil(model.remaining/1000))+' seconds · '+(8-model.used)+' shots · '+model.score+' points';if(model.over)beginTransition('score.raw','tabel2','results');}
   else if(mode==='results'){scene.step(dt,keys);if(scene.done)beginTransition('main.raw','tabel1','title');}
-  renderer.present(context);actions=0;
+  renderer.present(context);display.present(renderer.rgba);actions=0;
   // Read-only debugging surface, useful for local fidelity review and browser checks.
-  globalThis.moorhuhn={mode,model,renderer,scene,assets,sound};
+  globalThis.moorhuhn={mode,model,renderer,scene,assets,sound,display};
 }
 try{assets=await loadAssets((count,total)=>{loading.textContent='Loading original assets · '+count+' / '+total;});renderer=new IndexedRenderer(assets);sound=new SoundBank(assets);model=new GameModel(assets.data);titleRandom=new LegacyRandom(assets.data.rngSeedWords,0);renderer.pixels.fill(0);beginTransition('main.raw','tabel1','title');loading.hidden=true;status.textContent='Space to skip the reveal';requestAnimationFrame(frame);}catch(error){showError(error);}

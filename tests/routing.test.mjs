@@ -32,9 +32,9 @@ test('Dune complete source links every bounded content-addressed volume while mu
 
 test('Moorhuhn card, embedded assets and per-game identity work at the collection prefix',async()=>{
  const portal=await(await fetch(base+'/')).text();assert.match(portal,/href="\.\/moorhuhn\/"/);assert.match(portal,/06 GAMES/);
- const preview=await fetch(base+'/assets/moorhuhn.png');assert.equal(preview.status,200);assert.match(preview.headers.get('content-type'),/image\/png/);const png=Buffer.from(await preview.arrayBuffer());assert.equal(png.readUInt32BE(16),640);assert.equal(png.readUInt32BE(20),480);
+ const preview=await fetch(base+'/assets/moorhuhn.png');assert.equal(preview.status,200);assert.match(preview.headers.get('content-type'),/image\/png/);const png=Buffer.from(await preview.arrayBuffer());assert.equal(png.readUInt32BE(16),1920);assert.equal(png.readUInt32BE(20),1440);
  const html=await(await fetch(base+'/moorhuhn/')).text(),source=await readFile(new URL('../moorhuhn/index.html',import.meta.url),'utf8');
- const assets=html.match(/<script>globalThis\.__EMBEDDED_ASSETS__=([\s\S]*?)<\/script>/)?.[1];assert(assets);assert.equal(assets,source.match(/<script>globalThis\.__EMBEDDED_ASSETS__=([\s\S]*?)<\/script>/)[1]);assert(html.includes("fetch('./build.json'"));assert(html.includes('https://github.com/michalmedvecky/remastered/tree/main/moorhuhn'));
+ const assets=html.match(/<script>globalThis\.__EMBEDDED_ASSETS__=([\s\S]*?)<\/script>/)?.[1];assert(assets);assert.equal(assets,source.match(/<script>globalThis\.__EMBEDDED_ASSETS__=([\s\S]*?)<\/script>/)[1]);assert(html.includes("fetch('./build.json'"));assert(html.includes('id="hd" width="1920" height="1440"'));assert(html.includes('class HDPresenter'));assert(html.includes('https://github.com/michalmedvecky/remastered/tree/main/moorhuhn'));
  const meta=await(await fetch(base+'/moorhuhn/build.json')).json();assert.equal(meta.repository,'https://github.com/michalmedvecky/remastered');assert.equal(meta.commit,null);assert.match(meta.sourceSnapshot,/^[a-f0-9]{64}$/);
  for(const path of['/moorhuhn/src/model.mjs','/moorhuhn/assets/game-data.json','/moorhuhn/Moorhuhn.exe','/moorhuhn/analysis/report.md','/moorhuhn/missing.js'])assert.equal((await fetch(base+path)).status,404,path);
 });
