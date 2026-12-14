@@ -30,7 +30,7 @@ export class GameModel {
     fixed(18,'scare',15,600,190,3);fixed(19,'hat',11,600,155,3);fixed(20,'windmill',50,2450,85,3);
     for(let i=0;i<4;i++)fixed(21+i,'wing',10,2450,85,3,i*9);
     for(let i=0;i<4;i++)fixed(i,'chickie',56,855+(this.rng.next()&7),148+(this.rng.next()&3),5-(this.rng.next()&1));
-    for(let i=0;i<4;i++)this.actors[i].q=F(i*.025);
+    for(let i=0;i<4;i++){this.actors[i].q=F(i*.025);this.actors[i].score=25;}
     this.spawn();this.spawn();
   }
   freeSlot(start=4){for(let i=start;i<this.actorLimit;i++)if(!this.actors[i]?.active)return i;return -1;}
@@ -65,6 +65,7 @@ export class GameModel {
     if(!a?.active||this.selected<0)this.hitProps();
     else {this.score=Math.max(0,this.score+a.score);const s=a.state,d=a.depth;let next=s;
       if(s<=3){this.emit(5,d===2?-500:d===3?-1000:-2000);this.popup(a);next=20+(d-2)*4+[0,1,3,2][s];const death=this.templates['chickd'+(d===2?'':String(d-1))];Object.assign(a,{name:'chickd'+(d===2?'':String(d-1)),asset:death.asset,width:death.width,height:death.height,frames:death.frames,interval:death.interval,frame:0});}
+      else if(s===56){this.emit(5,-2000);if(this.popups.length<16)this.popups.push({wx:F(a.x+T(this.camera*F(1.3))),wy:a.y,x:0,y:0,depth:5,score:a.score,age:0});a.wx=F(a.x+T(this.camera*F(1.3)));a.wy=a.y;a.frame=1;a.age=0;a.interval=50;next=57;}
       else if(s===8||s===9){next=s===8?35:36;this.replaceImage(a,'leafhit');}
       else if(s===4){this.emit(5);this.popup(a);next=32;this.replaceImage(a,'bighit');}
       else if(s===5){this.popup(a);a.q=F(.077);a.wx=F(a.wx+100);next=33;}
@@ -121,6 +122,7 @@ export class GameModel {
     else if(s===53){move(0,.1);pos(F(1.9),F(.6));animate(a,dt);if(a.y>400)retire();}
     else if(s===54){move(-.1,.05);pos(F(1.6),F(.4));animate(a,dt);if(a.wy>275){retire();this.stop(9);this.emit(10,-500);this.planeActive=false;}}
     else if(s===55){move(-.025,.025);pos(F(1.6),F(.4));animate(a,dt);if(a.wy>350)retire();}
+    else if(s===57){move(0,.04);pos(F(1.3),F(.2));animate(a,dt,'clamp');if(a.y>300){retire();this.emit(6,-2000);}}
     else if(s===56){a.x=F(a.wx+25*Math.sin(a.q*ANGLE)-T(this.camera*F(1.3)));a.y=F(a.wy+5*Math.cos(a.q*ANGLE)+this.recoil*F(.2));a.q=F(a.q-dt*F(.000002));a.frame=0;}
   }
 }
