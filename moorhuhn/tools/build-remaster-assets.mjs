@@ -36,7 +36,17 @@ function hillPath(ctx,w,h,y,amplitude=12){ctx.beginPath();ctx.moveTo(0,h);ctx.li
 function ground(ctx,w,h,y,tint){ctx.save();hillPath(ctx,w,h,y,13);ctx.clip();cover(ctx,art.meadow,0,y-18,w,h-y+18);if(tint){ctx.fillStyle=tint;ctx.fillRect(0,y-20,w,h-y+20);}ctx.restore();}
 function tree(ctx,center,h=488,width=290,mirror=false){ctx.save();if(mirror){ctx.translate(center+width/2,-8);ctx.scale(-1,1);ctx.drawImage(art.oak,0,0,width,h+16);}else ctx.drawImage(art.oak,center-width/2,-8,width,h+16);ctx.restore();}
 function board(ctx,x,y,w,h,text){ctx.save();fit(ctx,art['wood-sign'],x,y,w,h);label(ctx,text,x+w/2,y+h/2,h*.45,'#f0dfab',w*.92);ctx.restore();}
-function shield(ctx,bank,x=0){ctx.save();ctx.translate(x,0);ctx.fillStyle='#655035';ctx.fillRect(89,54,10,434);ctx.fillStyle='#af8a50';ctx.fillRect(90,54,3,434);board(ctx,14,76,82,33,'JAGD');board(ctx,26,112,68,43,'REVIER');board(ctx,117,69,137,45,'MOORHUHN');
+let foregroundCanvas;
+function foreground(){if(!foregroundCanvas){foregroundCanvas=createCanvas(1920*scale,488*scale);const c=foregroundCanvas.getContext('2d');c.scale(scale,scale);tree(c,362,488,290);tree(c,1606,488,258,true);}return foregroundCanvas;}
+function timber(ctx,x,y,w,h){ctx.save();ctx.beginPath();ctx.roundRect(x,y,w,h,1);ctx.clip();ctx.translate(x,y+h);ctx.rotate(-Math.PI/2);ctx.drawImage(art['wood-sign'],art['wood-sign'].width*.2,art['wood-sign'].height*.2,art['wood-sign'].width*.55,art['wood-sign'].height*.55,0,0,h,w);ctx.restore();ctx.strokeStyle='#4a301c';ctx.lineWidth=.6;ctx.strokeRect(x,y,w,h);}
+function shield(ctx,bank,x=0){ctx.save();ctx.translate(x,0);
+ // The bank REPLACES this foreground interval. Retain the same tree crop in
+ // every state, including the pixels crossing either edge of the patch.
+ ctx.drawImage(foreground(),1536*scale,0,256*scale,488*scale,0,0,256,488);
+ // Attach all three boards to the existing oak instead of a floating board
+ // and an untextured pole extending over the front wheat.
+ timber(ctx,58,87,98,8);timber(ctx,68,90,8,66);
+ board(ctx,14,76,82,33,'JAGD');board(ctx,26,112,68,43,'REVIER');board(ctx,117,69,137,45,'MOORHUHN');
  if(bank!==1){const side=bank===0?0:1,cx=side?177:58,cy=side?91:128;for(const[dx,dy]of[[0,0],[12,7],[-10,9]]){ctx.fillStyle='#20120b';ctx.beginPath();ctx.ellipse(cx+dx,cy+dy,3,2.4,.2,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#c19858';ctx.lineWidth=.8;ctx.stroke();}}
  ctx.restore();}
 function hole(ctx,w,h){ctx.save();ctx.translate(w/2,h/2);ctx.beginPath();for(let i=0;i<20;i++){const a=i*Math.PI/10,r=(i%2?.32:.44)*Math.min(w,h);ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r);}ctx.closePath();ctx.fillStyle='#25180e';ctx.fill();ctx.strokeStyle='#b7985e';ctx.lineWidth=1.5;ctx.stroke();ctx.beginPath();ctx.ellipse(0,0,w*.23,h*.25,0,0,Math.PI*2);ctx.fillStyle='#080b07';ctx.fill();ctx.restore();}
@@ -51,8 +61,8 @@ function drawResource(ctx,name,frame,g){const w=g.width,h=g.height;
  if(name==='layer2.raw'){recipe(name,'New forest clusters; open centre, original parallax slot');fit(ctx,art.forest,-80,132,790,220);fit(ctx,art.forest,1460,158,560,190,true);return;}
  if(name==='layer3.raw'){recipe(name,'New nearer meadow bank and hedge line');ground(ctx,w,h,325,'#33492333');fit(ctx,art.forest,60,272,470,132);fit(ctx,art.forest,1170,286,400,115,true);return;}
  if(name==='layer4.raw'){recipe(name,'New wheat frieze, foreground density band');const tile=art.wheat.width/art.wheat.height*153;for(let x=-tile*.2;x<w;x+=tile-8)ctx.drawImage(art.wheat,x,332,tile,153);ctx.fillStyle='#976d25';ctx.fillRect(0,474,w,6);return;}
- if(name==='layer5.raw'){recipe(name,'New foreground oaks aligned with preserved prop interaction regions');tree(ctx,362,488,290);tree(ctx,1606,488,258,true);return;}
- if(name==='shield.raw'){recipe(name,'Three newly rendered wooden sign states, exact legacy bank interval');for(let bank=0;bank<3;bank++)shield(ctx,bank,bank*256);return;}
+ if(name==='layer5.raw'){recipe(name,'Continuous new oak foreground shared with all sign-state patches');ctx.drawImage(foreground(),0,0,1920,488);return;}
+ if(name==='shield.raw'){recipe(name,'Three sign states with matching oak backdrop and wooden mounting braces');for(let bank=0;bank<3;bank++)shield(ctx,bank,bank*256);return;}
  if(name==='main.raw'||name==='score.raw'){recipe(name,'Approved new landscape plus native remaster presentation');cover(ctx,art.landscape,0,0,w,h);const gradient=ctx.createLinearGradient(0,0,0,h);gradient.addColorStop(0,'#101c1577');gradient.addColorStop(.4,'#101c1511');gradient.addColorStop(1,'#101c1588');ctx.fillStyle=gradient;ctx.fillRect(0,0,w,h);if(name==='main.raw'){fit(ctx,art.flight[1],370,128,245,245);}else{round(ctx,110,110,420,240,12);ctx.fillStyle='#16281c99';ctx.fill();ctx.strokeStyle='#baa06c';ctx.lineWidth=1;ctx.stroke();}return;}
  if(name==='virtuell.raw'){recipe(name,'Native remaster title typography');plate(ctx,1,1,w-2,h-2,'MOORHUHN','REMASTER');return;}
  if(name==='mschiess.raw'){recipe(name,'New instruction plate');plate(ctx,1,1,w-2,h-2,'DIE JAGD BEGINNT','LEERTASTE · START');ctx.font='12px Georgia';ctx.textAlign='center';ctx.fillStyle='#e7e4c9';ctx.fillText('LINKS: SCHUSS  ·  RECHTS: LEER NACHLADEN',w/2,h-12,w-20);return;}
@@ -62,7 +72,8 @@ function drawResource(ctx,name,frame,g){const w=g.width,h=g.height;
  if(name==='cursors.raw'){recipe(name,'New vector hunting reticle, three states');const cx=w/2,cy=h/2,r=frame===2?8:6;ctx.strokeStyle='#11170e';ctx.lineWidth=3.5;ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);for(const[a,b,c,d]of[[cx,2,cx,9],[cx,23,cx,30],[2,cy,9,cy],[23,cy,30,cy]]){ctx.moveTo(a,b);ctx.lineTo(c,d);}ctx.stroke();ctx.strokeStyle=frame===1?'#e4ad55':'#f6edd0';ctx.lineWidth=1.1;ctx.stroke();ctx.fillStyle='#d5a547';ctx.beginPath();ctx.arc(cx,cy,1,0,Math.PI*2);ctx.fill();return;}
  if(name==='hole.raw'||name==='hole2.raw'){recipe(name,'New native irregular impact decal');hole(ctx,w,h);return;}
  if(name==='mask.raw'){recipe(name,'New technical 14-phase irregular radial reveal, never classic mask pixels');for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(rawMask[y*w+x]===50){ctx.fillStyle='#fff';ctx.fillRect(x,y,1,1);}return;}
- if(/^chick[lr][23]?\.raw$/.test(name)||name==='chickie.raw'){const right=name.startsWith('chickr'),pose=Math.floor(frame*8/g.frames)%8;recipe(name,`Approved eight new wingbeat poses mapped over ${g.frames} logical slots${right?', mirrored direction':''}`);fit(ctx,art.flight[pose],0,0,w,h,right);return;}
+ if(name==='chickie.raw'){recipe(name,'One distant flight pose plus eighteen newly authored falling slots for the four shootable bonus birds');fit(ctx,frame===0?art.flight[0]:art.fall[Math.min(7,Math.floor((frame-1)*8/18))],0,0,w,h);return;}
+ if(/^chick[lr][23]?\.raw$/.test(name)){const right=name.startsWith('chickr'),pose=Math.floor(frame*8/g.frames)%8;recipe(name,`Approved eight new wingbeat poses mapped over ${g.frames} logical slots${right?', mirrored direction':''}`);fit(ctx,art.flight[pose],0,0,w,h,right);return;}
  if(/^chickd[23]?\.raw$/.test(name)){recipe(name,'Eight newly drawn falling poses mapped over 19 logical death slots');fit(ctx,art.fall[Math.min(7,Math.floor(frame*8/g.frames))],0,0,w,h);return;}
  if(name==='big1.raw'){recipe(name,'New frontal portrait poses with a progressive pop-up reveal');const pose=frame<10?0:Math.min(3,frame-10),reveal=(frame+1)/g.frames*h;fit(ctx,art.portraits[pose],0,h-reveal,w,h);return;}
  if(name==='bighit.raw'){recipe(name,'New dazed portrait poses and a gentle recoil wobble over 17 logical slots');ctx.save();ctx.translate(w/2,h/2);ctx.rotate(Math.sin(frame*.45)*.13);fit(ctx,art.portraits[Math.min(7,4+Math.floor(frame/5))],-w/2,-h/2,w,h);ctx.restore();return;}

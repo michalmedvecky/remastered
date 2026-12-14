@@ -3050,7 +3050,7 @@
           "sha256": "97eca006b9e4f546a71b7d486d3ba86e1f4be0c39021cb6e4e886f2047f8e4b5"
         }
       ],
-      "artRecipe": "New foreground oaks aligned with preserved prop interaction regions"
+      "artRecipe": "Continuous new oak foreground shared with all sign-state patches"
     },
     "shield.raw": {
       "width": 768,
@@ -3063,11 +3063,11 @@
           "src": "frames/shield-000.webp",
           "width": 2304,
           "height": 1464,
-          "bytes": 146332,
-          "sha256": "47ccb97d3a221a08fd9c9444bfc424e706c6c8e0e8f5af835e5ebfe8409d7e37"
+          "bytes": 1031350,
+          "sha256": "1446ed776bf22b40cac5bbc35b0fe28b6a20d4c1c56bbae3904b45073a633bb2"
         }
       ],
-      "artRecipe": "Three newly rendered wooden sign states, exact legacy bank interval"
+      "artRecipe": "Three sign states with matching oak backdrop and wooden mounting braces"
     },
     "mschiess.raw": {
       "width": 360,
@@ -6404,130 +6404,130 @@
           "src": "frames/chickie-001.png",
           "width": 24,
           "height": 18,
-          "bytes": 535,
-          "sha256": "856952274471413fb67fed54e8910df3ade42ea75ce77769dfdb04f2c983a2b4"
+          "bytes": 693,
+          "sha256": "3ae26b349542a6361e3a334d74683c497cf90485f7e23bdd099f391294480280"
         },
         {
           "src": "frames/chickie-002.png",
           "width": 24,
           "height": 18,
-          "bytes": 535,
-          "sha256": "856952274471413fb67fed54e8910df3ade42ea75ce77769dfdb04f2c983a2b4"
+          "bytes": 693,
+          "sha256": "3ae26b349542a6361e3a334d74683c497cf90485f7e23bdd099f391294480280"
         },
         {
           "src": "frames/chickie-003.png",
           "width": 24,
           "height": 18,
-          "bytes": 514,
-          "sha256": "e03edd9e4e2924af4e4c852cab794363c46d4023af5c49e37c5fc82655a24bfb"
+          "bytes": 693,
+          "sha256": "3ae26b349542a6361e3a334d74683c497cf90485f7e23bdd099f391294480280"
         },
         {
           "src": "frames/chickie-004.png",
           "width": 24,
           "height": 18,
-          "bytes": 514,
-          "sha256": "e03edd9e4e2924af4e4c852cab794363c46d4023af5c49e37c5fc82655a24bfb"
+          "bytes": 667,
+          "sha256": "23500c3e18cc5caf2612301a783f5acf7e9feeef710503956ad4bb61e2bcdb2c"
         },
         {
           "src": "frames/chickie-005.png",
           "width": 24,
           "height": 18,
-          "bytes": 442,
-          "sha256": "50f946d2a13b31bc5daefb4f8e350dc7229c9e8eb3d6d3b59c21e143b9ebab8c"
+          "bytes": 667,
+          "sha256": "23500c3e18cc5caf2612301a783f5acf7e9feeef710503956ad4bb61e2bcdb2c"
         },
         {
           "src": "frames/chickie-006.png",
           "width": 24,
           "height": 18,
-          "bytes": 442,
-          "sha256": "50f946d2a13b31bc5daefb4f8e350dc7229c9e8eb3d6d3b59c21e143b9ebab8c"
+          "bytes": 654,
+          "sha256": "d721956ad3d6b01cd2cdde4a94b2eaf3c2113012c5bbd1bc80ac331e6cc36d63"
         },
         {
           "src": "frames/chickie-007.png",
           "width": 24,
           "height": 18,
-          "bytes": 442,
-          "sha256": "50f946d2a13b31bc5daefb4f8e350dc7229c9e8eb3d6d3b59c21e143b9ebab8c"
+          "bytes": 654,
+          "sha256": "d721956ad3d6b01cd2cdde4a94b2eaf3c2113012c5bbd1bc80ac331e6cc36d63"
         },
         {
           "src": "frames/chickie-008.png",
           "width": 24,
           "height": 18,
-          "bytes": 449,
-          "sha256": "e395c484ae319cf7d0fe9f76783c1adcf41ea951c4d2d126ce2d9445275ecfe7"
+          "bytes": 621,
+          "sha256": "2bb0ce70f36731554469ec0ed08c89ae6e55ed9449361c340a6a5cded4fd8451"
         },
         {
           "src": "frames/chickie-009.png",
           "width": 24,
           "height": 18,
-          "bytes": 449,
-          "sha256": "e395c484ae319cf7d0fe9f76783c1adcf41ea951c4d2d126ce2d9445275ecfe7"
+          "bytes": 621,
+          "sha256": "2bb0ce70f36731554469ec0ed08c89ae6e55ed9449361c340a6a5cded4fd8451"
         },
         {
           "src": "frames/chickie-010.png",
           "width": 24,
           "height": 18,
-          "bytes": 432,
-          "sha256": "f9652ad117f611a555255d52cd657117d264fb0bbe48b28af7e434741a1573da"
+          "bytes": 522,
+          "sha256": "bda39cbdcc4fe66cba2ae4a982b262498e5075c9433326e4d6dd7abb2074c288"
         },
         {
           "src": "frames/chickie-011.png",
           "width": 24,
           "height": 18,
-          "bytes": 432,
-          "sha256": "f9652ad117f611a555255d52cd657117d264fb0bbe48b28af7e434741a1573da"
+          "bytes": 522,
+          "sha256": "bda39cbdcc4fe66cba2ae4a982b262498e5075c9433326e4d6dd7abb2074c288"
         },
         {
           "src": "frames/chickie-012.png",
           "width": 24,
           "height": 18,
-          "bytes": 440,
-          "sha256": "420a367089b12ecae77071faad78fdb7979c063c9f1d48ab454a4a497bb48e2e"
+          "bytes": 522,
+          "sha256": "bda39cbdcc4fe66cba2ae4a982b262498e5075c9433326e4d6dd7abb2074c288"
         },
         {
           "src": "frames/chickie-013.png",
           "width": 24,
           "height": 18,
-          "bytes": 440,
-          "sha256": "420a367089b12ecae77071faad78fdb7979c063c9f1d48ab454a4a497bb48e2e"
+          "bytes": 616,
+          "sha256": "22141ba35adcdfb94ee83b258a4ad7db18b23687dfb4640ac37de8b8dfb30f49"
         },
         {
           "src": "frames/chickie-014.png",
           "width": 24,
           "height": 18,
-          "bytes": 440,
-          "sha256": "420a367089b12ecae77071faad78fdb7979c063c9f1d48ab454a4a497bb48e2e"
+          "bytes": 616,
+          "sha256": "22141ba35adcdfb94ee83b258a4ad7db18b23687dfb4640ac37de8b8dfb30f49"
         },
         {
           "src": "frames/chickie-015.png",
           "width": 24,
           "height": 18,
-          "bytes": 473,
-          "sha256": "b2221f9094677302e165f5a7f2ead1e1da38bfa2cd0ad9a0275898a2611dd740"
+          "bytes": 560,
+          "sha256": "d4b0b24ab2a77719871c9e785ca9fde2a8a64bec98b1ca5a5f1ec97d30c44d8b"
         },
         {
           "src": "frames/chickie-016.png",
           "width": 24,
           "height": 18,
-          "bytes": 473,
-          "sha256": "b2221f9094677302e165f5a7f2ead1e1da38bfa2cd0ad9a0275898a2611dd740"
+          "bytes": 560,
+          "sha256": "d4b0b24ab2a77719871c9e785ca9fde2a8a64bec98b1ca5a5f1ec97d30c44d8b"
         },
         {
           "src": "frames/chickie-017.png",
           "width": 24,
           "height": 18,
-          "bytes": 492,
-          "sha256": "b947481493c5c87f081ed739e676a4693be5b07d670e785aebd52f497c635eae"
+          "bytes": 563,
+          "sha256": "e52862527e1a05f42b8271e1bdd7ddbf2ad91e51dfc31abb12107fbc8e06e713"
         },
         {
           "src": "frames/chickie-018.png",
           "width": 24,
           "height": 18,
-          "bytes": 492,
-          "sha256": "b947481493c5c87f081ed739e676a4693be5b07d670e785aebd52f497c635eae"
+          "bytes": 563,
+          "sha256": "e52862527e1a05f42b8271e1bdd7ddbf2ad91e51dfc31abb12107fbc8e06e713"
         }
       ],
-      "artRecipe": "Approved eight new wingbeat poses mapped over 19 logical slots"
+      "artRecipe": "One distant flight pose plus eighteen newly authored falling slots for the four shootable bonus birds"
     }
   },
   "derived": {
@@ -6648,8 +6648,8 @@
   },
   "hitData": {
     "src": "hit-data.deflate",
-    "sha256": "d824fc08c0452b092e066a4e3e14de8580089ab2931cf0e48c677a4987550e3c",
-    "bytes": 1566127,
+    "sha256": "92820d9d2cd58242a1c0669853f25aa3a420437257709030029688d6990713ff",
+    "bytes": 1602424,
     "rawBytes": 14866155,
     "offsets": {
       "font3.raw": {

@@ -21,10 +21,10 @@ export class IndexedRenderer {
     const y0=Math.max(0,-y),y1=Math.min(s.h,480-y);
     for(let sy=y0;sy<y1;sy++){const row=s.rows[sy],src=s.base+sy*s.w,dst=(sy+y)*640+x;for(let j=0;j<row.length;j+=2){const lo=Math.max(row[j],-x),hi=Math.min(row[j+1],640-x);if(hi>lo)this.pixels.set(s.bytes.subarray(src+lo,src+hi),dst+lo);}}
   }
-  actor(a){if(a?.active&&(a.state<=15||a.state>=20&&a.state<=36||[50,51,53,54,55,56].includes(a.state)))this.blit(a.asset,a.x,a.y,a.frame,18,a.width,a.height);}
+  actor(a){if(a?.active&&(a.state<=15||a.state>=20&&a.state<=36||[50,51,53,54,55,56,57].includes(a.state)))this.blit(a.asset,a.x,a.y,a.frame,18,a.width,a.height);}
   pixel(a,x,y){const sx=x-Math.trunc(a.x),sy=y-Math.trunc(a.y);if(sx<0||sy<0||sx>=a.width||sy>=a.height)return 18;return this.raw[a.asset]?.[a.frame*a.width*a.height+sy*a.width+sx]??18;}
   select(model){if(this.hd?.hitRenderer&&this.hd.mode==='hd')return this.hd.select(model);const x=model.aim.x+16,y=model.aim.y+16;model.selected=-1;if(model.aim.y>463||x<0||x>=640||y<0||y>=480)return;
-    const screen=this.pixels[y*640+x];for(let i=0;i<32;i++){const a=model.actors[i];if(!a?.active||a.state>=20)continue;const ax=Math.trunc(a.x),ay=Math.trunc(a.y);if(x>ax&&x<ax+a.width&&y>ay&&y<ay+a.height){const p=this.pixel(a,x,y);if(p!==18&&p===screen){model.selected=i;return;}}}
+    const screen=this.pixels[y*640+x];for(let i=0;i<32;i++){const a=model.actors[i];if(!a?.active||(a.state>=20&&!(a.state===56&&a.asset==='chickie.raw')))continue;const ax=Math.trunc(a.x),ay=Math.trunc(a.y);if(x>ax&&x<ax+a.width&&y>ay&&y<ay+a.height){const p=this.pixel(a,x,y);if(p!==18&&p===screen){model.selected=i;return;}}}
   }
   background(name,sourceX=0){this.hd?.background(name,sourceX);const bytes=this.raw[name],g=this.data.resources[name];const h=Math.min(480,g.height);sourceX=Math.trunc(sourceX);for(let y=0;y<h;y++)this.pixels.set(bytes.subarray(y*g.width+sourceX,y*g.width+sourceX+640),y*640);}
   layer(number,camera,recoil,shieldBank){this.hd?.layer(number,camera,recoil,shieldBank);const factor=[0,Math.fround(1.3),Math.fround(1.6),1.9,Math.fround(2.2),2.5][number],dy=Math.trunc(recoil*[0,Math.fround(.2),Math.fround(.4),Math.fround(.6),Math.fround(.8),1][number]+(number===5?-8:0)),sourceX=Math.trunc(camera*factor),name='layer'+number+'.raw';const s=this.spans(name),start=Math.max(0,-dy),end=Math.min(s.h,480-dy);
@@ -39,7 +39,7 @@ export class IndexedRenderer {
   round(model){this.hd?.clear();this.pixels.fill(0);this.background('layer0.raw',model.camera);
     const actors=d=>{for(const a of model.actors)if(a?.active&&a.depth===d)this.actor(a);};
     const popups=d=>{for(const p of model.popups)if(p.depth===d)this.popup(p);};
-    actors(5);for(let l=1;l<=5;l++){this.layer(l,model.camera,model.recoil,model.shieldBank);const depth=5-l;if(depth>0){actors(depth);popups(depth);}}
+    actors(5);popups(5);for(let l=1;l<=5;l++){this.layer(l,model.camera,model.recoil,model.shieldBank);const depth=5-l;if(depth>0){actors(depth);popups(depth);}}
     for(const hole of model.holes)this.blit('hole2.raw',hole.wx-model.camera*2.5,hole.wy+model.recoil,0);
     actors(0);popups(0);this.select(model);
     for(let i=0;i<8;i++){const shell=model.shells.find(s=>s.slot===i);if(!shell)this.blit('huls.raw',370+30*i,400,8);else if(!shell.hidden)this.blit('huls.raw',shell.x,shell.y,shell.frame);}

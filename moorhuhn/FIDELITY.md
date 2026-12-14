@@ -42,3 +42,9 @@ The original analysis documented one decompiler failure and residual indirect/ge
 All 44 graphics banks and 845 logical animation slots have newly authored 3× bitmap files. The compositor draws these images directly at 1920 × 1440. Flight, fall and portrait poses are mapped across the original frame slots; rotations, tinting, font glyphs and interface elements are generated from new sources. This is not a claim of 845 separately illustrated poses.
 
 Original mode still uses original indexed pixels and collision silhouettes. Remaster mode uses new silhouettes, downsampled to the original logical dimensions and quantized to the original numeric palette. The selection algorithm retains strict bounding boxes, first actor ordering, previous-frame selection and palette-value equality, including same-color occlusion quirks. The artwork therefore changes the exact contour of a hittable target. Original timing, scoring, actor state machine, animation indices, scrolling, reload rules, sounds and source bytes remain unchanged. See [HD-GRAPHICS.md](HD-GRAPHICS.md).
+
+## Approved gameplay change: four distant birds
+
+The four fixed `chickie` records (state56, slots0–3) were decorative and excluded by the recovered state<20 selection rule at0x406150. At the user's request they are now shootable in both graphics modes, worth25 points each, with a tiny falling animation (new state57) and no respawn until the next round. Strict bounds, pixel/occlusion tests and previous-frame targeting still apply. This is an intentional departure from the original; other recovered behavior is retained.
+
+Sign-state replacement banks now contain the same oak crop as the foreground, so state substitution no longer cuts off the tree. Wooden mounting braces connect the signs to that oak; the flat full-height pole is removed.

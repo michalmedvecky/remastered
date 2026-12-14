@@ -2,6 +2,8 @@
 
 The remaster uses newly authored countryside layers, a new brown comic hen, animated props, menus, fonts and HUD at 1920 × 1440. All 44 resource banks and 845 logical frame slots are bound to new artwork; eight flight key poses, eight falling poses and eight portrait poses are reused across source animation slots and sizes. Switch between Remaster and Original during play. See [HD-GRAPHICS.md](HD-GRAPHICS.md) and the [asset gallery](hd/gallery.html).
 
+The four tiny distant birds are now shootable bonus targets worth 25 points each, with a falling animation. This user-approved rule change applies in both graphics modes; see [FIDELITY.md](FIDELITY.md).
+
 Playable reconstruction of the supplied 1998 Windows PE32 game, using 61 decoded original resources and statically recovered mechanics. No original executable or emulator is run. Original EXE/DAT files and private analysis are not included.
 
 The collection serves the game at `/moorhuhn/` in its existing image; it uses the same CI commit and a distinct `MOORHUHN_SNAPSHOT`. No separate cluster workload or GitHub image publisher is needed. The source `index.html` embeds original data and the HD manifest, with adjacent `hd/` image files; `dist/index.html` adds the collection's source/commit links. Local commit metadata remains explicitly unassigned; CI injects the actual commit through `/moorhuhn/build.json`.
