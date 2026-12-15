@@ -88,9 +88,8 @@ export class GameModel {
     if(keys.left&&this.camera>0)this.camera-=4;
     if(keys.right&&this.camera<1279)this.camera+=4;
     this.elapsed+=dt;this.spawnAge=F(this.spawnAge+dt);if(this.spawnAge>750){this.spawnAge=0;this.spawn();}
-    if(this.used<8){if(input===1)this.shoot();}
-    else if(input===2){this.emit(1);this.used=0;this.shells=[];}
-    else if(input===1)this.emit(4);
+    if(input===2&&this.used>0){this.emit(1);this.used=0;this.shells=[];}
+    else if(input===1){if(this.used<8)this.shoot();else this.emit(4);}
     for(const a of this.actors)if(a?.active)this.updateActor(a,dt);
     for(const p of this.popups){p.x=F(p.wx-T(this.camera*CAMERA[p.depth]));p.y=p.wy;p.wy=F(p.wy-dt*({0:F(.15),1:F(.15),2:F(.1),3:F(.05),4:F(.025)}[p.depth]??0));p.age=F(p.age+dt);}
     this.popups=this.popups.filter(p=>p.age<2000);

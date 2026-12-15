@@ -6,7 +6,7 @@ This is a new JavaScript implementation using decoded source assets and static o
 
 - 640×480 indexed scene composition, five depth-dependent foreground layers, original frame dimensions and palette. Cursor index 0 and sprite index 18 have distinct transparency semantics.
 - Original depth/draw ordering. Hit selection occurs before HUD, ammunition and cursor drawing. It checks strict interior bounds and equality with the composed scene's palette index; first matching actor slot wins, including same-color overlap quirks.
-- Firing uses the previous completed target selection even after the pointer moves. Eight shots, misses consuming ammunition, no held-button repeat, ignored partial reload, instant empty refill, and simultaneous fire/reload value 3 producing neither action.
+- Firing uses the previous completed target selection even after the pointer moves. Eight shots, misses consuming ammunition, no held-button repeat, instant refill (now also for partially spent magazines), and simultaneous fire/reload value 3 producing neither action.
 - Epoch-second-seeded, byte-indexed unaligned XOR RNG; original tables, allocation order and random draw order. A full actor pool suppresses a spawn without consuming more random words. The title RNG continues after a round until the next round reseeds it.
 - Two initial spawn requests; subsequent requests only after strictly more than 750 ms, resetting the accumulator and producing one request on a long iteration.
 - Per-iteration camera, title, ammunition and animation behavior alongside delta-scaled actor movement. Animation takes at most one frame step per iteration, even with a large delta.
@@ -41,10 +41,18 @@ The original analysis documented one decompiler failure and residual indirect/ge
 
 All 44 graphics banks and 845 logical animation slots have newly authored 3× bitmap files. The compositor draws these images directly at 1920 × 1440. Flight, fall and portrait poses are mapped across the original frame slots; rotations, tinting, font glyphs and interface elements are generated from new sources. This is not a claim of 845 separately illustrated poses.
 
-Original mode still uses original indexed pixels and collision silhouettes. Remaster mode uses new silhouettes, downsampled to the original logical dimensions and quantized to the original numeric palette. The selection algorithm retains strict bounding boxes, first actor ordering, previous-frame selection and palette-value equality, including same-color occlusion quirks. The artwork therefore changes the exact contour of a hittable target. Original timing, scoring, actor state machine, animation indices, scrolling, reload rules, sounds and source bytes remain unchanged. See [HD-GRAPHICS.md](HD-GRAPHICS.md).
+Original mode still uses original indexed pixels and collision silhouettes. Remaster mode uses new silhouettes, downsampled to the original logical dimensions and quantized to the original numeric palette. The selection algorithm retains strict bounding boxes, first actor ordering, previous-frame selection and palette-value equality, including same-color occlusion quirks. The artwork therefore changes the exact contour of a hittable target. Original timing, scoring, actor state machine, animation indices, scrolling, sounds and source bytes are retained except the explicitly approved gameplay adaptations below. See [HD-GRAPHICS.md](HD-GRAPHICS.md).
 
 ## Approved gameplay change: four distant birds
 
 The four fixed `chickie` records (state56, slots0–3) were decorative and excluded by the recovered state<20 selection rule at0x406150. At the user's request they are now shootable in both graphics modes, worth25 points each, with a tiny falling animation (new state57) and no respawn until the next round. Strict bounds, pixel/occlusion tests and previous-frame targeting still apply. This is an intentional departure from the original; other recovered behavior is retained.
 
 Sign-state replacement banks now contain the same oak crop as the foreground, so state substitution no longer cuts off the tree. Wooden mounting braces connect the signs to that oak; the flat full-height pole is removed.
+
+## Approved gameplay change: partial reload
+
+Right click, Reload and the reload gamepad action now refill any spent magazine immediately. Reloading a full magazine does nothing; simultaneous fire/reload value3 still does neither action. The original loop only accepted reload after eight used shots. Instructions, accessibility text and tests describe the new rule. No reload delay is introduced.
+
+The four windmill sails are original shootable state10 actors, worth25 points each, transitioning to falling state51. Full renderer/model-loop tests cover selecting, shooting and retiring all four in both graphics modes; this interaction has not been replaced by a decorative animation.
+
+Remaster sail geometry now extends through the axle instead of leaving a gap. Its32×104 logical layout keeps all rotated tips inside the260×250 sprite and restores a cloth width closer to the original. These are newly drawn pixels, with palette-based targeting unchanged.
