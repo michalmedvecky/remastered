@@ -1,0 +1,58 @@
+{
+  "hero": {
+    "size": [
+      1262,
+      1246
+    ],
+    "mode": "RGBA",
+    "frames": 16,
+    "transparentPixels": 883118,
+    "alphaRange": [
+      0,
+      255
+    ],
+    "maxSolidPixelsOnCuts": 0
+  },
+  "cast": {
+    "size": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "frames": 12,
+    "transparentPixels": 1057943,
+    "alphaRange": [
+      0,
+      255
+    ],
+    "maxSolidPixelsOnCuts": 0
+  },
+  "kneeling": {
+    "size": [
+      2172,
+      724
+    ],
+    "mode": "RGBA",
+    "frames": 2,
+    "transparentPixels": 1175849,
+    "alphaRange": [
+      0,
+      255
+    ],
+    "maxSolidPixelsOnCuts": 0
+  },
+  "items": {
+    "size": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "frames": 12,
+    "transparentPixels": 888329,
+    "alphaRange": [
+      0,
+      255
+    ],
+    "maxSolidPixelsOnCuts": 0
+  }
+}

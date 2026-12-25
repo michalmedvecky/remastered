@@ -5,6 +5,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      publish_candidate:
+        description: Publish a tested candidate image from this codex branch, without deployment
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -36,7 +41,7 @@ jobs:
 
   publish:
     needs: check
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == 'michalmedvecky/remastered'
+    if: github.repository == 'michalmedvecky/remastered' && (github.ref == 'refs/heads/main' || (github.event_name == 'workflow_dispatch' && inputs.publish_candidate && startsWith(github.ref, 'refs/heads/codex/')))
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -114,3 +119,4 @@ jobs:
             echo 'Platforms: linux/amd64 and linux/arm64.'
             echo 'Deployer: follow DEPLOYER.md with explicit context, namespace, TLS and reviewed legacy-resource allowlist.'
           } >> "$GITHUB_STEP_SUMMARY"
+          node -e 'console.log(JSON.stringify({commit:process.env.GITHUB_SHA,image:process.env.IMAGE+"@"+process.env.IMAGE_DIGEST,snapshot:process.env.SOURCE_SNAPSHOT,platforms:["linux/amd64","linux/arm64"],deployed:false}))'

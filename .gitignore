@@ -20,3 +20,8 @@ dune2/test-results/
 moorhuhn/hd-source/input/
 moorhuhn/hd-source/generated/
 moorhuhn/hd-source/masters/
+
+# Sound source/continuation stay local; the runtime ships AAC.
+pre2/art/christmas-v1/music/*.dat
+pre2/art/christmas-v1/music/*.wav
+pre2/art/christmas-v1/music/*.mp3
