@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshotSHA256": "bf0d5d2ba4f86d667f8997566551c275ca22f949f2c6ac55da0e48e9d6482397",
+  "snapshotSHA256": "cb97204c9e84e3fc6972e447987109ecdbc9530f8fe0c0fba5d0be9d13e74b6c",
   "sites": {
     "dune2": {
       "schemaVersion": 1,
@@ -8002,7 +8002,7 @@
     },
     "pre2": {
       "schemaVersion": 1,
-      "snapshotSHA256": "981efa9505ea24f66e74e8db04182a35e13881bc4ace5ce5195eefeb3f8e97be",
+      "snapshotSHA256": "d9bb5f1484ec3dd702801484bf29dada8c7f836cccb181c0855340d61cfbfe7d",
       "excluded": [
         "build.json (injected per build)",
         "private/redundant source files"
@@ -8067,6 +8067,30 @@
         "assets/background-MOTIF.idx": {
           "sha256": "10dd9667562621afd50e23d41764c31b43ca80df9a0dc381e22edafa9f29b656",
           "size": 64000
+        },
+        "assets/christmas/background.png": {
+          "sha256": "41f1f4f6d7486081c9cb22d0c08e93a5d2c05ee38344482d52ada631ec5d23a7",
+          "size": 2258647
+        },
+        "assets/christmas/cast.png": {
+          "sha256": "bf88d222ef0d594f6f16bd19a6e03578f1209e829ab8c46e3eb17c835cbd7f90",
+          "size": 1378950
+        },
+        "assets/christmas/hero.png": {
+          "sha256": "e2e886e49df21cb267d4219b9d72eefe369e28a2a4ba1fdc81ed0b62bf0a7841",
+          "size": 1961541
+        },
+        "assets/christmas/items.png": {
+          "sha256": "9e28609dd12b39a0defc103318a55c61499013a7f5219672f20e9ba8c3031e31",
+          "size": 1840539
+        },
+        "assets/christmas/kneeling.png": {
+          "sha256": "78bd1f128897f518228bb6011699e60125f879121ffd9b7a4dfcaf120e63644a",
+          "size": 923216
+        },
+        "assets/christmas/manifest.json": {
+          "sha256": "270af97aba07838cb4da27b1ca59a865e5a9dd1da52c6707c783a40a84c609ba",
+          "size": 14001
         },
         "assets/demo.bin": {
           "sha256": "62901d89554f43ba8b99d1d4deb49e71885ab536d16f3edd6a8f5df712604520",
@@ -8792,6 +8816,14 @@
           "sha256": "ec29029b0be6841d66fed082dc16af345588b2cdd05fd7b2c23c1473fdf01e47",
           "size": 66528
         },
+        "assets/music-christmas/VANOCE.m4a": {
+          "sha256": "33400bc02a1f81d5adcb541de2ba2ff70104c8d61b7933d1ec29842fb2659348",
+          "size": 1218500
+        },
+        "assets/music-christmas/manifest.json": {
+          "sha256": "aa64f7ff9c41f18a934c526282302286f84b68d90e75fb0edc30ab177ab0b538",
+          "size": 132
+        },
         "assets/music-orava/LEVEL_1.m4a": {
           "sha256": "4d861567f435e0ae36fb4c734656a6cc0d88f097e704bb63f9b4496fcd7c68ff",
           "size": 732393
@@ -9125,16 +9157,16 @@
           "size": 4914
         },
         "js/app.js": {
-          "sha256": "b21c999eb3e4c733258f4d5fa3d8e1a588b5568c5dbf404dcf35b67b64120cee",
-          "size": 27650
+          "sha256": "b05fbf880195763887c170960a109661522479a9fc0ee71184be59da58e2a3a2",
+          "size": 30351
         },
         "js/assets.js": {
           "sha256": "b397478ed2905189560a332ea58fd5c5156687c523987b4dd502a9d67f369e23",
           "size": 2031
         },
         "js/audio.js": {
-          "sha256": "5cdb6f7452e7faf92bcc049c95cb1ded9e58dbdb94b1e9069c79bc8da9423d06",
-          "size": 11964
+          "sha256": "088c45f43106ec8a74b3ee8539f2c1624ecf5d74bbdaf0f66470a2b469988177",
+          "size": 12534
         },
         "js/banquet-terrain.js": {
           "sha256": "093436048480cbe82e2438a1b6c4b71f95052dd54cb94478032bcec6ae96af15",
@@ -9161,8 +9193,12 @@
           "size": 835
         },
         "js/cheats.js": {
-          "sha256": "2e8602a34090d7df25c1846745d28b4eeaab05cbe14e51c84aa377c4cb03e374",
-          "size": 902
+          "sha256": "bd5d735e857313d92725e666acee45f6a399ffecadc27c04e75d316f4ec90864",
+          "size": 911
+        },
+        "js/christmas.js": {
+          "sha256": "fb3c72cb419c7a82c8a0a2c7b65d8c38541131b3c7ed68634a58ba4c385cfa58",
+          "size": 11143
         },
         "js/compat.js": {
           "sha256": "17932dfdeddfc8f56b7f39d3980a60e4a72a7de3114b9c96db487a48a85fa6a7",
@@ -9173,8 +9209,8 @@
           "size": 3853
         },
         "js/engine.js": {
-          "sha256": "2d85b6bad9f7df7dc0394dccb37ba1db61ee28d3713e4179907655877dd7c0a8",
-          "size": 60867
+          "sha256": "197d645e5a087ec8fcd2b2f67a06ae78c1f7d0ca449cf6b5b0b681b1c676b52f",
+          "size": 61950
         },
         "js/environment.js": {
           "sha256": "b98d478b7168bcf620c8f091ad35949a2c520083067640897ec49fcb8e636b15",
@@ -9221,12 +9257,12 @@
           "size": 3586
         },
         "js/remastered-music.js": {
-          "sha256": "6807994f7065f89426b329fb5881d99c18593b95e73d0fa84234fdf51f8d562a",
-          "size": 3005
+          "sha256": "e87c895e4dfeb4a3e27b0823b7e4e32eca1112b35fbb096d52e64d7c1777d71d",
+          "size": 3023
         },
         "js/render.js": {
-          "sha256": "60a1dea18834ac0503fc110d0a7dfbe1330d6dbef6e98143bd0ae4607667beff",
-          "size": 18548
+          "sha256": "15a36c4cedd2bd625598fdf43a0a6752f6be59d37e42e5d63343a04938465fa5",
+          "size": 21566
         },
         "js/scene.js": {
           "sha256": "80de589d09f78254350dfad5fd888d55f3c28e1e7bf7b226fbf1f203e3e36871",

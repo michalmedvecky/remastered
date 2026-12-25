@@ -1,3 +1,4 @@
+import{isChristmas,christmasKind,resetChristmas,setChristmas,advanceChristmasAttack,giveChristmasGift,updateChristmasChild,supportChristmasHead,catchChristmasFall,stepChristmasFlight,christmasHeadY}from'./christmas.js';
 import{setOrava,resetOrava,updateOrava,advanceOravaAttack}from'./orava.js';
 import{initAmber,amberPersistence,beforeAmberPlayer,updateAmber,amberState}from'./amber-level.js';
 import{bonusProfile}from'./bonus-support.js';
@@ -26,6 +27,7 @@ export class World {
     this.assets=assets;this.onEvent=onEvent;this.expert=expert;this.godMode=false;this.secretHints=false;this.score=0;this.lives=2;this.health=3;this.extraLifeQuotient=0;
     this.presentationTicks=0;this.frame=0;this.inventory=0;this.inventory2=0;this.weapon=0;this.foodHealth=0;this.weaponPower=0;this.transition=null;this.events=[];this.recorded=[];this.loadLevel(0);
   }
+  setChristmasMode(enabled){setChristmas(this,enabled);}
   emit(type,data={}){const e={type,...data};this.events.push(e);this.onEvent(e);if(type==='bossDefeated')this.cheerDog();}
   cheerDog(){if(this.oravaActive&&this.oravaDog)this.emit('oravaBark',{x:this.oravaDog.x,y:this.oravaDog.y});}
   word(p){return(this.mem[p&65535]||0)|((this.mem[(p+1)&65535]||0)<<8);}
@@ -45,7 +47,7 @@ export class World {
     this.player={x:this.level.start.x,y:this.level.start.y,vx:0,vy:0,face:1,sprite:9,action:-1,animationVariant:-1,walkHistory:0,runTimer:0,glideMode:0,glideEnergy:0,formAngle:this.formAngle??this.byte(0x7b16),lastGroundY:this.level.start.y,landingShake:0,platformGrip:false,attackActive:false,attackAction:3,anim:0,jumpFrame:0,jumpLock:0,fallFrames:0,grounded:false,speedShift:0,invulnerable:0,attackTimer:0,attackCooldown:0,downTimer:0,powerTimer:0,look:false};
     this.checkpoint={x:this.player.x,y:this.player.y};this.camera={x:clamp((Math.floor(this.player.x/16)-10)*16,0,this.maxCameraX()),y:clamp(this.word(0x815a)*16,0,this.maxCameraY())};
     if(prior){this.restorePersistence(prior);Object.assign(this.player,this.checkpoint,{vx:0,vy:0,invulnerable:24});this.camera.y=clamp((Math.floor(this.player.y/16)-8)*16,0,this.maxCameraY());this.camera.x=clamp((Math.floor(this.player.x/16)-10)*16,0,this.maxCameraX());}
-    this.initBosses();initAmber(this,prior?.amber);this.animatePlayer(0);if(this.oravaActive)resetOrava(this);this.emit('level',{index,id:this.level.id,restart});
+    this.initBosses();initAmber(this,prior?.amber);resetChristmas(this,restart);this.animatePlayer(0);if(this.oravaActive)resetOrava(this);this.emit('level',{index,id:this.level.id,restart});
   }
   // 0x13849: advance only while animated tiles are in the 20x11 cache view.
   updateTileAnimation(){const {animated}=tileAnimation(this.level);const tx=this.camera.x>>4,ty=this.camera.y>>4;let visible=false;
@@ -63,10 +65,10 @@ export class World {
   // A floor class is a callback, not a generic "nonzero map tile".
   floorClass(x,y){return this.prop('tilePropertiesY',this.tile(x,y));}
   solidSupport(x,y,down=false){const c=this.floorClass(x,y);return c>=1&&c<=5&&!(c===5&&down);}
-  spriteBounds(a){if(a.oravaStar)return{left:a.x-6,right:a.x+6,top:a.y-5,bottom:a.y+5,width:12,height:10};const sp=this.assets.game.sprites[(a.sprite||0)&0x1fff]||this.assets.game.sprites[0];const flip=a.flip??(a.face<0||!!(a.sprite&0x8000));const ox=flip?sp.width-sp.originX:sp.originX;return {left:a.x-ox,right:a.x-ox+sp.width,top:a.y+sp.originY-sp.height,bottom:a.y+sp.originY,width:sp.width,height:sp.height};}
+  spriteBounds(a){if(isChristmas(this)&&a.def&&christmasKind(a)==='child'){const top=christmasHeadY(a);return{left:a.x-8,right:a.x+8,top,bottom:a.y,width:16,height:a.y-top};}if(a.oravaStar||a.christmasGift)return{left:a.x-6,right:a.x+6,top:a.y-5,bottom:a.y+5,width:12,height:10};const sp=this.assets.game.sprites[(a.sprite||0)&0x1fff]||this.assets.game.sprites[0];const flip=a.flip??(a.face<0||!!(a.sprite&0x8000));const ox=flip?sp.width-sp.originX:sp.originX;return {left:a.x-ox,right:a.x-ox+sp.width,top:a.y+sp.originY-sp.height,bottom:a.y+sp.originY,width:sp.width,height:sp.height};}
   // 0x18fa5 uses feet/height and half-width overlap; attacks use full width.
   collisionDetails(a,b,{attack=false}={}){
-    if(a.oravaStar||b.oravaStar){const x=this.spriteBounds(a),y=this.spriteBounds(b);return x.left<y.right&&x.right>y.left&&x.top<y.bottom&&x.bottom>y.top?{penetration:1,topContact:false}:null;}
+    if(a.oravaStar||b.oravaStar||a.christmasGift||b.christmasGift){const x=this.spriteBounds(a),y=this.spriteBounds(b);return x.left<y.right&&x.right>y.left&&x.top<y.bottom&&x.bottom>y.top?{penetration:1,topContact:false}:null;}
     if(Math.abs(a.x-b.x)>=64||Math.abs(a.y-b.y)>=70)return null;
     const sprite=o=>this.assets.game.sprites[o.sprite&0x1fff];if(!sprite(a)||!sprite(b))return null;
     const lower=a.y>=b.y?a:b,upper=lower===a?b:a,h=sprite(lower).height,penetration=upper.y-(lower.y-h);
@@ -118,7 +120,7 @@ export class World {
     if(this.deathTimer){this.updateEffects();updateWeather(this);this.player.vy+=8;this.player.y+=sar4(this.player.vy);if(--this.deathTimer===0){if(this.lives>0){this.lives--;this.loadLevel(this.levelIndex,{restart:true});}else{this.transition={type:'gameover',delay:1};this.transitionTimer=0;}}return;}
     if(this.collectionFlash)this.collectionFlash--;if(this.blockCooldown)this.blockCooldown--;if(this.sceneFlash)this.sceneFlash--;if(this.weaponPower)this.weaponPower--;
     // Original broad update order: actors, effects, player, interactions, world changes, presentation counter.
-    for(const a of this.actors)a.hitFlash=false;this.checkEnemyAttacks();this.checkBlocks();this.updateBosses();this.updateActors();this.spawnActors();this.updatePlatforms();this.updateEffects();this.updateProjectiles();beforeAmberPlayer(this);this.stepPlayer(input,previousShakeNudge);if(this.enemyPowerTimer)this.enemyPowerTimer--;this.checkActorDamage();updateAmber(this);this.checkPickups();this.updateFollowParticles();this.updatePalette();this.checkGates();updateMovingBlocks(this);updateOrava(this);this.updateCamera();this.updateTileAnimation();updateWeather(this);
+    for(const a of this.actors)a.hitFlash=false;this.checkEnemyAttacks();this.checkBlocks();this.updateBosses();this.updateActors();this.spawnActors();this.updatePlatforms();this.updateEffects();this.updateProjectiles();beforeAmberPlayer(this);this.stepPlayer(input,previousShakeNudge);catchChristmasFall(this);if(this.enemyPowerTimer)this.enemyPowerTimer--;this.checkActorDamage();updateAmber(this);this.checkPickups();this.updateFollowParticles();this.updatePalette();this.checkGates();updateMovingBlocks(this);updateOrava(this);this.updateCamera();this.updateTileAnimation();updateWeather(this);
     if(this.levelIndex===14&&this.player.y>(this.level.height+1)*16)this.finish('ending');
     else if(this.player.y>this.level.height*16+32||this.player.y< -320||
       // Fixed cave views may have more map below them. IDDQD must rescue a
@@ -131,6 +133,7 @@ export class World {
     if(this.transition?.tally&&this.transitionTimer===0)this.transition.tally=createTally(this);
   }
   stepPlayer(input,previousShakeNudge=0){
+    if(stepChristmasFlight(this,input))return;
     const p=this.player;
     // 0x14e44 lifts the rendered player by3. Reconcile that known lift with
     // the same authored support before input; it must not become a falling
@@ -171,7 +174,7 @@ export class World {
     const nextX=s16(p.x+sar4(p.vx)),limit=(this.level.scrollLimit+20)*16;
     if(nextX>=8&&nextX<4088&&nextX<limit)p.x=nextX;
     p.y=s16(p.y+sar4(p.vy));
-    this.collidePlayer(oldX,oldY);
+    this.collidePlayer(oldX,oldY);supportChristmasHead(this,oldY);
     if(this.prop('tilePropertiesMisc',this.tile(p.x,p.y-16))&16)this.spawnFollowParticle();
     if(this.deathTimer){this.playerWeapon=null;return;}
     if(!p.grounded){
@@ -250,8 +253,8 @@ export class World {
     if(!p.grounded)this.resolveIceSupport(oldY,wasGrounded);
     for(const q of this.platforms){if(!q.active)continue;const bounds=this.spriteBounds(q);if((p.vy>=0||this.carriedPlatform===q.index)&&p.x>bounds.left-3&&p.x<bounds.right+3&&oldY<=bounds.top+8&&p.y>=bounds.top){const support=this.platformSupport?.index===q.index?this.platformSupport:{y:p.y>bounds.top?bounds.top+1:bounds.top,vy:p.y>bounds.top?1:(q.dy||0)*16};this.landPlatform(support.y,q.index,support.vy);q.raw[6]|=64;if(this.carriedPlatform!==q.index)p.x+=q.dx||0;}}
   }
-  attack(action=3){if(this.oravaActive)this.oravaAttack={age:0};const p=this.player;p.attackAction=action===6||action===7?action:3;p.attackActive=true;p.attackTimer=this.attackDuration(p.attackAction);}
-  advanceAttack(){if(this.oravaActive){advanceOravaAttack(this);return;}const p=this.player,w=WEAPON[this.weapon];p.attackFrame=true;this.animatePlayer(p.attackAction);this.friction();p.walkHistory=Math.min(255,p.walkHistory+1);p.attackTimer=Math.max(0,p.attackTimer-1);p.attackActive=!(p.marker&0x4000);
+  attack(action=3){if(isChristmas(this))this.christmasAttack={age:0};if(this.oravaActive)this.oravaAttack={age:0};const p=this.player;p.attackAction=action===6||action===7?action:3;p.attackActive=true;p.attackTimer=this.attackDuration(p.attackAction);}
+  advanceAttack(){if(isChristmas(this)){advanceChristmasAttack(this);return;}if(this.oravaActive){advanceOravaAttack(this);return;}const p=this.player,w=WEAPON[this.weapon];p.attackFrame=true;this.animatePlayer(p.attackAction);this.friction();p.walkHistory=Math.min(255,p.walkHistory+1);p.attackTimer=Math.max(0,p.attackTimer-1);p.attackActive=!(p.marker&0x4000);
     if(p.attackActive){this.updatePlayerWeapon(true);return;}
     p.attackTimer=0;p.attackCooldown=w.cooldown;this.emit('sfx',{index:this.weapon===0?5:this.weapon===1?0:10});
     if(!p.platformGrip)p.vy=s16(p.vy+(p.attackAction===6?0:p.attackAction===3?-32:-48));
@@ -267,7 +270,7 @@ export class World {
     this.projectiles.push({...a,face:this.player.face,vx:0,vy:0,ttl:1,damage:w.damage*(this.power?4:1),contact:true,hidden:true});
   }
   updateProjectiles(){for(const a of this.projectiles){
-      if(a.oravaStar){a.x+=a.vx/16;a.y+=a.vy/16;a.ttl--;if(Math.abs(a.x-this.player.x)>360)a.ttl=0;continue;}
+      if(a.oravaStar||a.christmasGift){a.x+=a.vx/16;a.y+=a.vy/16;a.ttl--;if(Math.abs(a.x-this.player.x)>360)a.ttl=0;continue;}
       if(a.contact){a.ttl=0;continue;}
       const bounds=this.spriteBounds(a);if(bounds.right<=this.camera.x||bounds.left>=this.camera.x+320||bounds.bottom<=this.camera.y||bounds.top>=this.camera.y+176){a.ttl=0;continue;}
       a.x=s16(a.x+sar4(a.vx));a.y=s16(a.y+sar4(a.vy));this.nextAnimation(a);a.sprite|=a.face<0?0x8000:0;
@@ -283,8 +286,8 @@ export class World {
   // IDDQD rescue is a fresh player/controller pose within the existing world.
   // A cave camera lock and a platform/glider/attack must not survive the fall.
   rescuePlayer(destination=this.checkpoint){
-    const p=this.player;Object.assign(p,destination,{vx:0,vy:0,jumpFrame:0,jumpLock:0,fallFrames:0,lastGroundY:destination.y,grounded:false,platformGrip:false,platformId:null,speedShift:0,glideMode:0,glideEnergy:0,formAngle:3,runTimer:0,walkHistory:0,landingShake:0,landingBounce:false,attackActive:false,attackFrame:false,attackTimer:0,attackCooldown:0,downTimer:0,powerTimer:0,invulnerable:0,look:false,animationVariant:-1});
-    this.deathTimer=0;this.formAngle=3;this.gateCameraFlag=0;this.gateDownConsumed=!!this.input?.down;
+    const p=this.player;Object.assign(p,destination,{vx:0,vy:0,jumpFrame:0,jumpLock:0,fallFrames:0,lastGroundY:destination.y,grounded:false,platformGrip:false,platformId:null,speedShift:0,glideMode:0,glideEnergy:0,christmasFlying:false,christmasHeadIndex:null,formAngle:3,runTimer:0,walkHistory:0,landingShake:0,landingBounce:false,attackActive:false,attackFrame:false,attackTimer:0,attackCooldown:0,downTimer:0,powerTimer:0,invulnerable:0,look:false,animationVariant:-1});
+    if(isChristmas(this))this.christmasLastGroundY=destination.y;this.deathTimer=0;this.formAngle=3;this.gateCameraFlag=0;this.gateDownConsumed=!!this.input?.down;
     this.carriedPlatform=null;this.platformSupport=null;for(const platform of this.platforms)platform.raw[6]&=~64;
     this.screenShake=this.nextScreenShake=this.shakePlayerNudge=0;this.playerWeapon=null;this.projectiles=this.projectiles.filter(shot=>!shot.contact);
     this.animatePlayer(0,this.alternate?32:0);if(this.alternate)this.updateFormSprite({});else this.updatePlayerWeapon();
@@ -411,7 +414,7 @@ export class World {
   defByte(d,p){if(p===13)return d.extra[0]||0;return d.extra[p-13]||0;}
   defWord(d,p){return this.defByte(d,p)|(this.defByte(d,p+1)<<8);}
   setDefWord(d,p,value){d.extra[p-13]=value&255;d.extra[p-12]=value>>>8;}
-  updateActors(){this.ropePoints=[];for(const a of this.actors){if(!a.active)continue;const d=a.def,e=d.extra,b=n=>this.defByte(d,n),w=n=>this.defWord(d,n);a.age++;const dx=this.player.x-a.x,dy=this.player.y-a.y,dir=dx>=0?1:-1;
+  updateActors(){this.ropePoints=[];for(const a of this.actors){if(!a.active)continue;const d=a.def,e=d.extra,b=n=>this.defByte(d,n),w=n=>this.defWord(d,n);a.age++;if(updateChristmasChild(this,a))continue;const dx=this.player.x-a.x,dy=this.player.y-a.y,dir=dx>=0?1:-1;
       if(a.state!==255&&!this.visibleActor(a)){
         const outside=a.type===9?(Math.abs(dy)>=190||this.player.x<w(13)-480||this.player.x>=w(15)+480):(Math.abs((a.type===4?d.x:a.x)-this.player.x)>320||Math.abs((a.type===4?d.y:a.y)-this.player.y)>300);
         if(outside){const timer=d.timer;this.removeActor(a,a.state>=10&&!(d.flags&2));if(a.type===9)d.timer=timer;continue;}
@@ -487,6 +490,7 @@ export class World {
   enemyDeathAnimation(a){let ptr=a.anim;for(let n=0;n<2048&&ptr+2<this.assets.tables.length;n++){ptr+=2;if(this.word(ptr)===0x7d00){a.anim=ptr+2;return true;}if(this.word(ptr)===0x7d01)break;}return false;}
   killActor(a,attack={face:this.player.face,damage:25}){
     if(!a.active||a.state===255)return;
+    if(isChristmas(this)&&christmasKind(a)==='child'){giveChristmasGift(this,a);return;}
     this.cheerDog();const repeats=this.byte(0xa3ed+(((a.aux||0)>>>3)&7))||1;
     for(let n=0;n<repeats;n++)this.scoreAward(clamp(a.def.score_candidate||0,0,16),a.x+9*n,a.y+7*n);
     a.state=255;a.hitFlash=true;
@@ -499,9 +503,9 @@ export class World {
   }
   updateDeadActor(a){if(!(a.def.flags&1)||(!this.visibleActor(a)&&this.player.y<a.y)){this.removeActor(a,!(a.def.flags&2));return;}if(a.vy<240)a.vy+=15;}
   checkEnemyAttacks(){for(const shot of this.projectiles){if(shot.ttl<=0)continue;for(const a of this.actors){if(!a.active||a.state===255||a.def.flags&0x10)continue;if(!this.overlap(shot,a,true))continue;
-        this.consumeAttack(shot);if(shot.oravaStar){this.emit('sfx',{index:2});this.killActor(a,shot);break;}a.hitFlash=true;const hp=a.hp;a.hp=u8(hp-shot.damage);if(hp<shot.damage){this.emit('sfx',{index:2});this.killActor(a,shot);}else a.x-=a.vx>>2;break;
+        this.consumeAttack(shot);if(shot.christmasGift){giveChristmasGift(this,a);break;}if(shot.oravaStar){this.emit('sfx',{index:2});this.killActor(a,shot);break;}a.hitFlash=true;const hp=a.hp;a.hp=u8(hp-shot.damage);if(hp<shot.damage){this.emit('sfx',{index:2});this.killActor(a,shot);}else a.x-=a.vx>>2;break;
       }}}
-  checkActorDamage(){const p=this.player;if(p.invulnerable)return;for(const a of this.actors){if(!a.active||a.state===255||a.def.flags&0x10||!this.visibleActor(a))continue;const hit=this.collisionDetails(p,a);if(!hit)continue;
+  checkActorDamage(){const p=this.player;if(p.invulnerable)return;for(const a of this.actors){if(!a.active||a.state===255||a.def.flags&0x10||!this.visibleActor(a)||isChristmas(this)&&christmasKind(a)==='child')continue;const hit=this.collisionDetails(p,a);if(!hit)continue;
       if(this.enemyPowerTimer){this.killActor(a);return;}
       if(hit.topContact&&p.vy>=0){
         if(p.glideMode){

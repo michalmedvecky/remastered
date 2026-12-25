@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "tracks": {
+    "VANOCE": {
+      "file": "VANOCE.m4a",
+      "loopStart": 0,
+      "loopEnd": 60.0
+    }
+  }
+}

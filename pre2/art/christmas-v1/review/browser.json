@@ -1,0 +1,40 @@
+{
+  "desktop": {
+    "hd": true,
+    "sd": true,
+    "behavior": {
+      "followed": true,
+      "kneeling": true
+    },
+    "head": true,
+    "flight": {
+      "active": true,
+      "hovered": true,
+      "climbed": true,
+      "descended": true
+    },
+    "music": {
+      "name": "VANOCE",
+      "duration": 60,
+      "loop": true,
+      "enabled": true
+    },
+    "happy": {
+      "given": 1,
+      "active": false,
+      "happy": 1,
+      "bones": false
+    },
+    "disappears": true,
+    "bonus": true,
+    "modeSwitches": true,
+    "firstStageOnly": true,
+    "defaultOff": true,
+    "errors": []
+  },
+  "mobile": {
+    "pauseToggle": true,
+    "tapThrowsGift": true,
+    "errors": []
+  }
+}

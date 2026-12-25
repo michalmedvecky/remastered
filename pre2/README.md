@@ -1,5 +1,7 @@
 # Prehistorik 2 — web game
 
+Type **VANOCE** or select **Vánoční dobrodružství** in the pause menu for a Christmas story in stage 1: Father Frost gives presents to children, with reindeer, a snowman, Christmas pickups, snow and a winter village backdrop. Repeat the cheat to return. [Artwork, controls and browser validation](art/christmas-v1/README.md).
+
 Playable native JavaScript reconstruction using the recovered original graphics, levels, music and sound effects. Original graphics render at 320×200; optional HD graphics use a 1280×800 presentation canvas. Gameplay and audio run entirely in the browser. The repository contains the web game and deployment configuration. Original DOS executables, decompiled code and reverse-engineering reports are managed separately.
 
 There is **no server-side application, database, PVC, account service or dependency on Sites hosting**. nginx serves `dist/`. Browser localStorage stores checkpoint progress per browser and origin. Multiple replicas require no session affinity.

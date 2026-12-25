@@ -1,0 +1,9 @@
+{
+  "generator": "Sound / generate_audio",
+  "description": "Original instrumental Christmas fantasy platform game music, 108 BPM, cheerful and cozy snowy midnight adventure delivering presents to happy children. Celesta, glockenspiel, sleigh bells, pizzicato strings, lyrical violins and piano. Fresh original melody; no existing carol.",
+  "duration": 60.0,
+  "originalWav": "music-60s-e1f87224bf96.wav",
+  "sha256": "66cddbb5db321062ab41e3c170e6a7c1271f5c4397c824d0422c147482da2c6e",
+  "runtimeFile": "VANOCE.m4a",
+  "runtimeSha256": "33400bc02a1f81d5adcb541de2ba2ff70104c8d61b7933d1ec29842fb2659348"
+}
